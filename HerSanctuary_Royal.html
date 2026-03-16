@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Her Sanctuary ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;500;600&family=IM+Fell+English:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#2b1a0b;--bg2:#1e1007;--bg3:#3d2410;--bg4:#faf5ee;
+  --widget:#fdf5e6;--on-bg:#f0ddb8;--on-bg2:#c8a46a;
+  --ink:#3d2e1e;--ink2:#5c4a36;--ink3:#7a6555;
+  --gold:#c9973f;--gold-l:#e0b860;--gold-xl:#f0cd82;--gold-pale:#fdf3e3;
+  --rose:#c4746a;--rose-l:#e0a89e;--rose-pale:#fdf0ee;
+  --sage:#7a8c6a;--sage-l:#a0b485;--sage-pale:#eef3ea;
+  --plum:#8a6a8a;--plum-l:#b898b8;--plum-pale:#f5eef5;
+  --sky:#6a8aaa;--sky-l:#94b0c8;--sky-pale:#eef3f8;
+  --bd:rgba(201,151,63,.22);--bd2:rgba(201,151,63,.35);
+  --shadow:0 2px 20px rgba(0,0,0,.22);
+  --r:14px;--r2:10px;--r3:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overscroll-behavior:none}
+body{background:var(--bg);color:var(--on-bg);font-family:'Nunito',sans-serif;font-weight:400;min-height:100vh;overflow-x:hidden;line-height:1.6}
+
+/* ── FLOATING PARTICLES ── */
+.particle{position:fixed;pointer-events:none;z-index:0;animation:floatUp 12s linear infinite;opacity:0;font-size:12px}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:.6}90%{opacity:.3}100%{transform:translateY(-10vh) rotate(360deg);opacity:0}}
+
+/* ── SPLASH ── */
+#splash{
+  position:fixed;inset:0;z-index:1000;
+  background:linear-gradient(160deg,#3a2210 0%,#2b1a0b 40%,#1e1007 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  transition:opacity 1s ease,transform 1s ease;
+}
+#splash.out{opacity:0;transform:scale(1.05);pointer-events:none}
+.sp-sparkles{font-size:28px;opacity:0;animation:spA .7s .1s forwards;letter-spacing:6px}
+.sp-t{font-family:'Playfair Display',serif;font-size:44px;font-weight:400;color:var(--on-bg);letter-spacing:2px;opacity:0;animation:spA .8s .4s forwards}
+.sp-sub{font-size:11px;color:var(--on-bg2);letter-spacing:3.5px;text-transform:uppercase;opacity:0;animation:spA .8s .7s forwards}
+.sp-line{width:80px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);opacity:0;animation:spA .8s 1s forwards;margin:6px 0}
+.sp-btn{
+  margin-top:8px;background:var(--gold);border:none;color:#fff;
+  font-family:'Nunito',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  padding:12px 32px;cursor:pointer;opacity:0;animation:spA .8s 1.3s forwards;
+  transition:all .25s;border-radius:30px;box-shadow:0 4px 20px rgba(201,151,63,.4);
+}
+.sp-btn:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,151,63,.5)}
+.sp-btn:active{transform:scale(.97)}
+@keyframes spA{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── APP ── */
+#app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 0 96px}
+
+/* ── NAV ── */
+.nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:480px;
+  background:rgba(28,14,5,.97);
+  border-top:1px solid rgba(201,151,63,.25);
+  backdrop-filter:blur(20px);
+  display:flex;z-index:100;
+  padding:6px 0 max(6px,env(safe-area-inset-bottom));
+  box-shadow:0 -4px 24px rgba(0,0,0,.35);
+}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 1px;cursor:pointer;transition:all .2s;border:none;background:none;color:var(--on-bg2);font-family:'Nunito',sans-serif;font-size:7.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.ni.a{color:var(--gold-l)}
+.ni.a .nic{transform:translateY(-3px)}
+.nic{font-size:17px;transition:transform .2s}
+
+/* ── PAGES ── */
+.page{display:none;padding:16px 18px 0;animation:pgIn .3s ease}
+.page.a{display:block}
+@keyframes pgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HEADER ── */
+.hdr{padding:24px 18px 0}
+.hdr-orn{font-family:'IM Fell English',serif;font-size:10px;color:var(--gold-l);letter-spacing:2px;margin-bottom:4px;opacity:.85;font-style:italic}
+.hdr-row{display:flex;align-items:flex-start;justify-content:space-between}
+.hdr-t{font-family:'Playfair Display',serif;font-size:26px;font-weight:400;color:var(--on-bg);letter-spacing:.5px}
+.hdr-date{font-size:10px;color:var(--on-bg2);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+.streak{display:flex;align-items:center;gap:5px;background:rgba(201,151,63,.15);border:1px solid rgba(201,151,63,.35);padding:6px 12px;border-radius:20px;font-size:11px;font-weight:600;color:var(--gold-l)}
+
+/* ── DIVIDER ── */
+.divider{display:flex;align-items:center;gap:10px;padding:14px 18px 0;opacity:.6}
+.div-l{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent)}
+.div-s{font-family:'Playfair Display',serif;font-size:13px;color:var(--gold);font-style:italic}
+
+/* ── CARDS ── */
+.card{background:var(--widget);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--shadow);transition:all .2s}
+.card:hover{box-shadow:0 4px 28px rgba(0,0,0,.28)}
+.card-warm{background:var(--gold-pale);border-color:var(--bd2)}
+.card-rose{background:var(--rose-pale);border-color:rgba(196,116,106,.2)}
+.card-sage{background:var(--sage-pale);border-color:rgba(122,140,106,.2)}
+.card-plum{background:var(--plum-pale);border-color:rgba(138,106,138,.2)}
+.card-sky{background:var(--sky-pale);border-color:rgba(106,138,170,.2)}
+
+/* ── SECTION HEADERS ── */
+.sh{margin-bottom:14px}
+.st{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;color:var(--on-bg)}
+.ss{font-size:9.5px;color:var(--on-bg2);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+
+/* ── BADGES ── */
+.bdg{font-size:9px;letter-spacing:.8px;text-transform:uppercase;padding:3px 8px;border-radius:20px;white-space:nowrap;font-family:'Nunito',sans-serif;font-weight:600}
+.b-r{background:var(--rose-pale);color:var(--rose);border:1px solid rgba(196,116,106,.25)}
+.b-g{background:var(--gold-pale);color:var(--gold);border:1px solid var(--bd)}
+.b-s{background:var(--sage-pale);color:var(--sage);border:1px solid rgba(122,140,106,.25)}
+.b-p{background:var(--plum-pale);color:var(--plum);border:1px solid rgba(138,106,138,.25)}
+.b-sk{background:var(--sky-pale);color:var(--sky);border:1px solid rgba(106,138,170,.25)}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:7px 13px;border-radius:20px;white-space:nowrap;border:1.5px solid rgba(201,151,63,.25);background:rgba(250,245,238,.07);color:var(--on-bg2);font-size:10.5px;font-weight:600;letter-spacing:.5px;cursor:pointer;transition:all .2s;flex-shrink:0;font-family:'Nunito',sans-serif}
+.tab.a{background:var(--gold);border-color:var(--gold);color:#fff;box-shadow:0 2px 12px rgba(201,151,63,.4)}
+
+/* ── PANELS ── */
+.panel{display:none}
+.panel.a{display:block;animation:pgIn .25s ease}
+
+/* ── MOOD ── */
+.mood-card{background:var(--widget);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:13px;box-shadow:var(--shadow)}
+.mood-t{font-family:'Playfair Display',serif;font-size:15px;color:var(--gold);font-style:italic;margin-bottom:11px}
+.mood-row{display:flex;gap:7px}
+.mb{flex:1;background:rgba(250,245,238,.08);border:1.5px solid rgba(201,151,63,.18);border-radius:var(--r2);padding:8px 4px;text-align:center;cursor:pointer;transition:all .2s;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.mb span{font-size:8.5px;color:var(--on-bg2);letter-spacing:.5px;text-transform:uppercase;font-weight:600}
+.mb.a{background:rgba(201,151,63,.18);border-color:var(--gold);box-shadow:0 2px 10px rgba(201,151,63,.25)}
+.mb:hover{transform:translateY(-2px)}
+
+/* ── STATS GRID ── */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.sc{background:var(--widget);border:1px solid var(--bd);border-radius:var(--r);padding:14px;text-align:center;box-shadow:var(--shadow)}
+.sn{font-family:'Playfair Display',serif;font-size:30px;color:var(--gold-l);font-weight:400}
+.sl{font-size:9.5px;color:var(--ink3);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px;font-weight:600}
+
+/* ── PROGRESS BARS ── */
+.pt{height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.pf{height:100%;border-radius:3px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.f-g{background:linear-gradient(to right,var(--sage),var(--sage-l))}
+.f-a{background:linear-gradient(to right,var(--gold),var(--gold-l))}
+.f-p{background:linear-gradient(to right,var(--plum),var(--plum-l))}
+.f-r{background:linear-gradient(to right,var(--rose),var(--rose-l))}
+
+/* ── HEATMAP ── */
+.hm{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.hmlab{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.hml{font-size:8px;color:var(--on-bg2);text-align:center;font-weight:600}
+.hc{aspect-ratio:1;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:600;color:var(--on-bg2);transition:transform .15s;cursor:default}
+.hc:hover{transform:scale(1.15)}
+.h0{background:rgba(255,255,255,.08)}.h1{background:#fde8c8;color:var(--gold)}.h2{background:#f7cc8e;color:var(--ink)}.h3{background:#e8a84a;color:#fff}.h4{background:var(--gold);color:#fff}
+
+/* ── MANTRA ── */
+.mantra-card{background:linear-gradient(135deg,rgba(196,116,106,.18),rgba(138,106,138,.18));border:1px solid rgba(201,151,63,.2);border-radius:var(--r);padding:20px;text-align:center;margin-bottom:14px;box-shadow:var(--shadow)}
+.mantra-t{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--on-bg);line-height:1.8;transition:opacity .3s}
+.mantra-a{font-size:10px;color:var(--on-bg2);margin-top:7px;letter-spacing:1.5px;font-weight:600}
+.mantra-btn{background:none;border:1.5px solid rgba(201,151,63,.35);color:var(--gold-l);padding:6px 16px;border-radius:20px;font-size:10px;cursor:pointer;margin-top:12px;transition:all .2s;font-weight:600;font-family:'Nunito',sans-serif}
+.mantra-btn:hover{background:rgba(201,151,63,.15);transform:translateY(-1px)}
+
+/* ── PRIORITY ROWS ── */
+.xsec{margin-bottom:18px}
+.xsh{font-family:'Playfair Display',serif;font-size:13px;font-style:italic;color:var(--gold-l);margin-bottom:9px;padding-bottom:6px;border-bottom:1.5px dotted rgba(201,151,63,.3);display:flex;align-items:center;gap:7px}
+.sub-note{font-size:11px;color:var(--ink3);line-height:1.6;padding:8px 12px;background:var(--gold-pale);border-left:3px solid var(--gold-l);border-radius:0 var(--r2) var(--r2) 0;margin-bottom:10px;font-style:italic}
+.pr{display:flex;align-items:flex-start;padding:9px 11px;background:rgba(250,245,238,.08);border:1px solid rgba(201,151,63,.15);border-radius:var(--r2);margin-bottom:5px;cursor:pointer;transition:all .18s;gap:9px}
+.pr:hover{background:var(--widget);box-shadow:0 2px 12px rgba(0,0,0,.2);transform:translateX(2px)}
+.pr.done{opacity:.42}
+.pr.done .prn{text-decoration:line-through;color:var(--ink3)}
+.prn{font-size:12.5px;color:var(--on-bg);flex:1;line-height:1.45}
+.prw{font-size:9px;padding:2px 7px;border-radius:10px;font-family:'Nunito',sans-serif;font-weight:700;white-space:nowrap;flex-shrink:0;margin-top:1px}
+.w-s{background:var(--rose-pale);color:var(--rose)}
+.w-h{background:var(--gold-pale);color:var(--gold)}
+.w-m{background:var(--sage-pale);color:var(--sage)}
+.w-l{background:var(--bg3);color:var(--ink3)}
+.prck{font-size:14px;flex-shrink:0;margin-top:1px;color:var(--ink3)}
+
+/* ── CHAPTER TOPIC CARDS (new!) ── */
+.ch-card{background:var(--widget);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
+.ch-header{padding:12px 15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background .2s;gap:8px}
+.ch-header:hover{background:rgba(201,151,63,.12)}
+.ch-header-left{display:flex;align-items:center;gap:9px;flex:1}
+.ch-num{font-family:'Playfair Display',serif;font-size:13px;color:var(--gold);font-style:italic;flex-shrink:0;min-width:22px}
+.ch-name{font-size:13px;font-weight:600;color:var(--ink);line-height:1.35}
+.ch-pills{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+.ch-pill{font-size:8.5px;padding:1px 6px;border-radius:8px;font-weight:700;letter-spacing:.3px}
+.pill-neet{background:var(--rose-pale);color:var(--rose)}
+.pill-cuet{background:var(--gold-pale);color:var(--gold)}
+.pill-icar{background:var(--sage-pale);color:var(--sage)}
+.pill-nest{background:var(--plum-pale);color:var(--plum)}
+.pill-iat{background:var(--sky-pale);color:var(--sky)}
+.ch-weight{font-size:9px;padding:2px 7px;border-radius:12px;font-weight:700;flex-shrink:0}
+.ch-toggle{font-size:13px;color:var(--ink3);transition:transform .25s;flex-shrink:0}
+.ch-toggle.open{transform:rotate(90deg)}
+.ch-body{display:none;padding:0 15px 14px;border-top:1px dashed rgba(201,151,63,.2)}
+.ch-body.open{display:block;animation:pgIn .2s ease}
+.ch-exam-label{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin:11px 0 6px}
+.ch-topic-row{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.ch-topic-row:last-child{border-bottom:none}
+.ch-tick{font-size:11px;margin-top:1px;flex-shrink:0;cursor:pointer;color:var(--sage)}
+.ch-topic-text{font-size:12px;color:var(--ink2);line-height:1.45;flex:1}
+.ch-topic-row.tdone .ch-topic-text{text-decoration:line-through;color:var(--ink3);opacity:.6}
+.ch-priority{font-size:8.5px;padding:1px 6px;border-radius:8px;font-weight:700;flex-shrink:0;margin-top:1px}
+.p-star{background:var(--rose-pale);color:var(--rose)}
+.p-high{background:var(--gold-pale);color:var(--gold)}
+.p-med{background:var(--sage-pale);color:var(--sage)}
+.ch-memo{font-size:11px;color:var(--ink3);font-style:italic;line-height:1.55;background:var(--gold-pale);border-radius:var(--r2);padding:8px 11px;margin-top:8px}
+
+/* ── LOG ── */
+.lf{background:var(--widget);border:1px solid var(--bd);border-radius:var(--r);padding:18px;margin-bottom:13px;box-shadow:var(--shadow)}
+.lft{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold-l);font-style:italic;margin-bottom:13px}
+.ig{margin-bottom:12px}
+.il{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:5px;display:block;font-weight:700}
+.ti,.ta,.si{width:100%;background:var(--gold-pale);border:1.5px solid var(--bd);border-radius:var(--r2);padding:9px 12px;color:var(--ink);font-family:'Nunito',sans-serif;font-size:13px;font-weight:400;outline:none;transition:border-color .2s;-webkit-appearance:none}
+.ti:focus,.ta:focus,.si:focus{border-color:var(--gold);background:#fff}
+.ta{resize:none;height:72px;line-height:1.5}
+.si option{background:var(--bg4)}
+.sb{width:100%;background:var(--gold);border:none;color:#fff;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:12px;border-radius:30px;cursor:pointer;transition:all .2s;box-shadow:0 4px 18px rgba(184,132,58,.3)}
+.sb:hover{background:var(--gold-l);transform:translateY(-1px);box-shadow:0 6px 24px rgba(184,132,58,.35)}
+.sb:active{transform:scale(.98)}
+
+/* ── LOG ENTRIES ── */
+.le{background:var(--widget);border:1px solid var(--bd);border-left:4px solid var(--gold-l);border-radius:0 var(--r) var(--r) 0;padding:12px 14px;margin-bottom:9px;box-shadow:var(--shadow);animation:sld .3s ease}
+@keyframes sld{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+.le-d{font-size:9.5px;color:var(--on-bg2);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.le-s{font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);margin-bottom:3px}
+.le-n{font-size:11.5px;color:var(--ink3);line-height:1.6}
+.le-h{font-size:9.5px;color:var(--gold);background:var(--gold-pale);padding:2px 8px;border-radius:10px;font-weight:700}
+.del-btn{background:none;border:none;color:var(--ink3);cursor:pointer;font-size:12px;transition:color .2s;padding:2px 4px;border-radius:4px}
+.del-btn:hover{color:var(--rose)}
+
+/* ── PHYSICS ── */
+.phy-hero{background:linear-gradient(135deg,rgba(138,106,138,.25),rgba(122,140,106,.2));border:1.5px solid rgba(138,106,138,.25);border-radius:var(--r);padding:20px;margin-bottom:14px;text-align:center;box-shadow:var(--shadow)}
+.phy-t{font-family:'Playfair Display',serif;font-size:22px;font-style:italic;color:var(--on-bg);margin-bottom:5px}
+.phy-s{font-size:12px;color:var(--on-bg2);line-height:1.65}
+.pquote{font-family:'Playfair Display',serif;font-size:13.5px;font-style:italic;color:var(--plum);padding:10px 15px;border-left:3px solid var(--plum-l);background:var(--plum-pale);border-radius:0 var(--r2) var(--r2) 0;margin:13px 0;line-height:1.7}
+.tip-c{background:var(--widget);border:1px solid var(--bd);border-radius:var(--r2);padding:12px 14px;margin-bottom:9px;display:flex;gap:11px;align-items:flex-start;box-shadow:var(--shadow)}
+.tip-ico{font-size:20px;flex-shrink:0;margin-top:1px}
+.tip-tit{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.tip-txt{font-size:11.5px;color:var(--ink3);line-height:1.65}
+
+/* ── COLLEGE CARDS ── */
+.col-card{background:var(--widget);border:1px solid var(--bd);border-radius:var(--r);padding:15px;margin-bottom:12px;box-shadow:var(--shadow);transition:all .2s}
+.col-card:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(0,0,0,.3)}
+.col-rank{font-family:'IM Fell English',serif;font-size:10px;color:var(--gold-l);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;font-style:italic}
+.col-name{font-family:'Playfair Display',serif;font-size:16.5px;color:var(--ink);margin-bottom:2px}
+.col-loc{font-size:10.5px;color:var(--ink3);margin-bottom:8px;font-weight:600}
+.col-meta{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.cc{font-size:9.5px;padding:3px 8px;border-radius:8px;font-family:'Nunito',sans-serif;font-weight:600}
+.cc-fee{background:var(--sage-pale);color:var(--sage)}
+.cc-cut{background:var(--gold-pale);color:var(--gold)}
+.cc-type{background:var(--plum-pale);color:var(--plum)}
+.cc-val{background:var(--rose-pale);color:var(--rose)}
+.col-pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}
+.col-pros{background:var(--sage-pale);border:1px solid rgba(122,140,106,.2);border-radius:var(--r2);padding:9px}
+.col-cons{background:var(--rose-pale);border:1px solid rgba(196,116,106,.15);border-radius:var(--r2);padding:9px}
+.pc-title{font-size:9px;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;font-weight:700}
+.col-pros .pc-title{color:var(--sage)}
+.col-cons .pc-title{color:var(--rose)}
+.pc-item{font-size:10.5px;color:var(--ink2);line-height:1.5;margin-bottom:3px;padding-left:12px;position:relative}
+.pc-item::before{position:absolute;left:0;font-size:9px}
+.col-pros .pc-item::before{content:'✓';color:var(--sage)}
+.col-cons .pc-item::before{content:'×';color:var(--rose)}
+.hostel-note{font-size:11px;color:var(--sky);background:var(--sky-pale);border:1px solid rgba(106,138,170,.2);border-radius:var(--r2);padding:8px 11px;margin-top:8px;line-height:1.55}
+.hostel-note::before{content:'🏠  '}
+.col-link{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--gold);text-decoration:none;margin-top:8px;font-weight:700;transition:all .2s}
+.col-link:hover{color:var(--gold-l)}
+
+/* ── CONTRAST ── */
+.contrast-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px}
+.contrast-col{border-radius:var(--r);padding:13px}
+.ct-india{background:var(--gold-pale);border:1.5px solid var(--bd2)}
+.ct-abroad{background:var(--sky-pale);border:1.5px solid rgba(106,138,170,.25)}
+.ct-title{font-family:'Playfair Display',serif;font-size:14px;font-weight:500;margin-bottom:8px}
+.ct-india .ct-title{color:var(--gold)}
+.ct-abroad .ct-title{color:var(--sky)}
+.ct-item{font-size:10.5px;color:var(--ink2);line-height:1.6;margin-bottom:4px;padding-left:10px;position:relative}
+.ct-item::before{content:'•';position:absolute;left:0;color:var(--ink3)}
+
+/* ── LOANS/SCH/AGENCY CARDS ── */
+.loan-card{background:var(--widget);border:1px solid var(--bd);border-radius:var(--r);padding:15px;margin-bottom:11px;box-shadow:var(--shadow)}
+.loan-name{font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);margin-bottom:2px}
+.loan-bank{font-size:9.5px;color:var(--ink3);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.loan-detail{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-top:8px}
+.loan-link{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--gold);text-decoration:none;margin-top:8px;font-weight:700}
+
+.sch-card{background:var(--widget);border:1px solid rgba(138,106,138,.2);border-radius:var(--r);padding:15px;margin-bottom:11px;box-shadow:var(--shadow)}
+.sch-name{font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);margin-bottom:2px}
+.sch-org{font-size:9.5px;color:var(--plum);letter-spacing:1px;margin-bottom:8px;font-weight:600}
+.sch-cover{font-size:11.5px;color:var(--ink3);line-height:1.6}
+
+.ag-card{background:var(--widget);border:1px solid rgba(106,138,170,.2);border-radius:var(--r);padding:15px;margin-bottom:11px;box-shadow:var(--shadow)}
+.ag-name{font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);margin-bottom:2px}
+.ag-type{font-size:9.5px;color:var(--sky);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.ag-desc{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-bottom:7px}
+.ag-link{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--sky);text-decoration:none;font-weight:700}
+
+/* ── WORTH BANNER ── */
+.worth-banner{background:var(--gold-pale);border:1.5px solid var(--bd2);border-radius:var(--r2);padding:10px 13px;margin:10px 0;display:flex;align-items:center;gap:9px}
+.worth-txt{font-size:11px;color:var(--gold);line-height:1.5;font-weight:500}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--sage);border:none;color:#fff;padding:9px 20px;border-radius:20px;font-size:11.5px;font-weight:600;letter-spacing:.5px;text-align:center;opacity:0;transition:all .3s;z-index:200;backdrop-filter:blur(10px);white-space:nowrap;box-shadow:0 4px 20px rgba(122,140,106,.4)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── ANIMATIONS ── */
+.fi{opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
+.fi.vis{opacity:1;transform:translateY(0)}
+
+.empty{text-align:center;padding:36px 16px}
+.empty-ico{font-size:36px;margin-bottom:9px}
+.empty-t{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--on-bg2)}
+</style>
+</head>
+<body>
+
+<!-- FLOATING PARTICLES -->
+<div class="particle" style="left:10%;animation-delay:0s;animation-duration:14s">🌸</div>
+<div class="particle" style="left:25%;animation-delay:3s;animation-duration:11s">✨</div>
+<div class="particle" style="left:50%;animation-delay:6s;animation-duration:16s">🌿</div>
+<div class="particle" style="left:70%;animation-delay:1s;animation-duration:13s">⭐</div>
+<div class="particle" style="left:85%;animation-delay:8s;animation-duration:10s">🌸</div>
+<div class="particle" style="left:40%;animation-delay:4s;animation-duration:15s">✦</div>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="sp-sparkles">✦ 🌸 ✦</div>
+  <div class="sp-t">Her Sanctuary</div>
+  <div class="sp-sub">Study · Thrive · Bloom</div>
+  <div class="sp-line"></div>
+  <button class="sp-btn" onclick="enterApp()">Enter ✦</button>
+</div>
+
+<div id="app" style="display:none">
+
+<!-- HOME -->
+<div id="pg-home" class="page a">
+  <div class="hdr">
+    <div class="hdr-orn">✦ NEET · CUET · ICAR · NEST · IAT</div>
+    <div class="hdr-row">
+      <div><div class="hdr-t">Good day, scholar 🌸</div><div class="hdr-date" id="today-date"></div></div>
+      <div class="streak">🔥 <span id="sc">0</span>d</div>
+    </div>
+  </div>
+  <div class="divider"><div class="div-l"></div><div class="div-s">✦</div><div class="div-l"></div></div>
+  <div class="mood-card fi">
+    <div class="mood-t">How are you feeling today?</div>
+    <div class="mood-row" id="mood-row">
+      <button class="mb" data-mood="focused" onclick="setMood(this)">🌙<span>focused</span></button>
+      <button class="mb" data-mood="tired" onclick="setMood(this)">🍂<span>tired</span></button>
+      <button class="mb" data-mood="anxious" onclick="setMood(this)">🌿<span>anxious</span></button>
+      <button class="mb" data-mood="glowing" onclick="setMood(this)">✨<span>glowing</span></button>
+      <button class="mb" data-mood="cozy" onclick="setMood(this)">🫖<span>cozy</span></button>
+    </div>
+  </div>
+  <div class="sg fi">
+    <div class="sc"><div class="sn" id="total-h">0</div><div class="sl">Hours Logged</div></div>
+    <div class="sc"><div class="sn" id="total-d">0</div><div class="sl">Days Logged</div></div>
+    <div class="sc"><div class="sn" id="topics-n">0</div><div class="sl">Topics Done</div></div>
+    <div class="sc"><div class="sn" id="dl">—</div><div class="sl">Days to NEET</div></div>
+  </div>
+  <div class="card fi">
+    <div style="font-family:'Playfair Display',serif;font-size:17px;color:var(--ink);margin-bottom:12px">Subject Progress 🌱</div>
+    <div id="prog-bars"></div>
+  </div>
+  <div class="card fi">
+    <div style="font-family:'Playfair Display',serif;font-size:17px;color:var(--ink);margin-bottom:10px">28-Day Study Map</div>
+    <div class="hmlab"><div class="hml">M</div><div class="hml">T</div><div class="hml">W</div><div class="hml">T</div><div class="hml">F</div><div class="hml">S</div><div class="hml">S</div></div>
+    <div class="hm" id="heatmap"></div>
+  </div>
+  <div class="mantra-card fi">
+    <div style="font-size:18px;margin-bottom:4px">🌸</div>
+    <div class="mantra-t" id="mt"></div>
+    <div class="mantra-a" id="ma"></div>
+    <button class="mantra-btn" onclick="newMantra()">new mantra ✦</button>
+  </div>
+</div>
+
+<!-- LOG -->
+<div id="pg-log" class="page">
+  <div class="sh"><div class="st">Daily Log 📖</div><div class="ss">every session · remembered always</div></div>
+  <div class="lf">
+    <div class="lft">✦ Log a Session</div>
+    <div class="ig"><label class="il">Subject</label>
+      <select class="si" id="ls"><option value="">Choose subject...</option>
+        <option>Biology — Botany</option><option>Biology — Zoology</option>
+        <option>Chemistry — Organic</option><option>Chemistry — Inorganic</option><option>Chemistry — Physical</option>
+        <option>Physics — Electricity & Magnetism</option><option>Physics — Modern Physics</option>
+        <option>Physics — Mechanics</option><option>Physics — Optics & Waves</option><option>Physics — Thermodynamics</option>
+        <option>Maths (NEST/IAT)</option><option>CUET English</option><option>CUET General Test</option>
+        <option>Mock Test / PYQs</option><option>Revision</option>
+      </select>
+    </div>
+    <div class="ig"><label class="il">Topics Covered</label><input type="text" class="ti" id="lt" placeholder="e.g. DNA replication, Cell division..."></div>
+    <div class="ig"><label class="il">Hours Studied</label><input type="number" class="ti" id="lh" placeholder="2.5" min="0.5" max="14" step="0.5"></div>
+    <div class="ig"><label class="il">Notes & Reflections</label><textarea class="ta" id="ln" placeholder="What clicked? What needs revisiting? Any doubts?"></textarea></div>
+    <div class="ig"><label class="il">Confidence</label>
+      <select class="si" id="lc"><option value="3">✨ Felt strong</option><option value="2">📖 Getting there</option><option value="1">🌱 Showed up anyway</option></select>
+    </div>
+    <button class="sb" onclick="saveLog()">Save Session ✦</button>
+  </div>
+  <div class="sh"><div class="st" style="font-size:17px">Session History</div></div>
+  <div id="log-list"><div class="empty"><div class="empty-ico">🕯️</div><div class="empty-t">No sessions yet.<br>Begin your journey today.</div></div></div>
+</div>
+
+<!-- EXAMS -->
+<div id="pg-exams" class="page">
+  <div class="sh"><div class="st">Exam Blueprints 📋</div><div class="ss">deep topic breakdown · tap to track</div></div>
+  <div class="tabs">
+    <button class="tab a" onclick="sw(this,'ex-neet')">🩺 NEET</button>
+    <button class="tab" onclick="sw(this,'ex-cuet')">📚 CUET</button>
+    <button class="tab" onclick="sw(this,'ex-icar')">🌾 ICAR</button>
+    <button class="tab" onclick="sw(this,'ex-nest')">🔬 NEST</button>
+    <button class="tab" onclick="sw(this,'ex-iat')">🏛️ IAT</button>
+  </div>
+  <div id="ex-neet" class="panel a">
+    <div class="card card-rose" style="margin-bottom:14px"><div style="font-size:12.5px;color:var(--ink2);line-height:1.7"><strong style="color:var(--rose)">720 marks · 180 MCQs · 3h 20m</strong> · Biology = 50% of score (360 marks). Physics + Chemistry = 25% each. Class 12 carries ~70% in Physics. NCERT line-by-line is your best friend.</div></div>
+    <div class="xsec"><div class="xsh">🌱 Botany (~45 Qs)</div><div class="sub-note">Class 12 Botany dominates. Genetics + Biotechnology alone = 12–15 marks. Every diagram is fair game.</div><div id="neet-bot"></div></div>
+    <div class="xsec"><div class="xsh">🦋 Zoology (~45 Qs)</div><div class="sub-note">Human Physiology is the single biggest Zoology unit. Every system appears every year without fail.</div><div id="neet-zoo"></div></div>
+    <div class="xsec"><div class="xsh">⚗️ Chemistry (45 Qs · 180 marks)</div><div class="sub-note">Organic Chemistry = 26% alone. Reaction mechanisms + named reactions are key. Daily Physical Chemistry numericals.</div><div id="neet-chem"></div></div>
+    <div class="xsec"><div class="xsh">⚡ Physics (45 Qs · 180 marks)</div><div class="sub-note">Class 12 Physics = ~70%. Electrostatics + Current Electricity = 8–10 Qs historically. Be strategic, not scared.</div><div id="neet-phys"></div></div>
+  </div>
+  <div id="ex-cuet" class="panel">
+    <div class="card card-warm" style="margin-bottom:14px"><div style="font-size:12.5px;color:var(--ink2);line-height:1.7">CBT · 50 MCQs per section (45 to attempt) · 4 marks, −1 negative. Domain subjects ~90% NEET-identical.</div></div>
+    <div class="xsec"><div class="xsh">🧬 Biology (Domain)</div><div id="cuet-bio"></div></div>
+    <div class="xsec"><div class="xsh">⚗️ Chemistry (Domain)</div><div id="cuet-chem"></div></div>
+    <div class="xsec"><div class="xsh">⚡ Physics (Domain)</div><div id="cuet-phys"></div></div>
+    <div class="xsec"><div class="xsh">📖 English Section</div><div class="sub-note">20–25 min daily from Jan is enough. RC passages = 60% of this section.</div><div id="cuet-eng"></div></div>
+    <div class="xsec"><div class="xsh">🌍 General Test</div><div id="cuet-gt"></div></div>
+  </div>
+  <div id="ex-icar" class="panel">
+    <div class="card card-sage" style="margin-bottom:14px"><div style="font-size:12.5px;color:var(--ink2);line-height:1.7"><strong style="color:var(--sage)">150 MCQs · 2 hours.</strong> PCB stream = essentially a NEET retest. Near-zero extra prep if NEET is solid.</div></div>
+    <div class="xsec"><div class="xsh">🌾 Biology</div><div id="icar-bio"></div></div>
+    <div class="xsec"><div class="xsh">⚗️ Chemistry</div><div id="icar-chem"></div></div>
+    <div class="xsec"><div class="xsh">⚡ Physics</div><div id="icar-phys"></div></div>
+  </div>
+  <div id="ex-nest" class="panel">
+    <div class="card card-plum" style="margin-bottom:14px"><div style="font-size:12.5px;color:var(--ink2);line-height:1.7">For <strong style="color:var(--plum)">NISER + UM-DAE CEBS.</strong> Conceptual depth over rote. Best 3 of 4 sections counted. DISHA Scholarship ₹80K/year!</div></div>
+    <div class="xsec"><div class="xsh">🧬 Biology</div><div id="nest-bio"></div></div>
+    <div class="xsec"><div class="xsh">⚗️ Chemistry</div><div id="nest-chem"></div></div>
+    <div class="xsec"><div class="xsh">⚡ Physics</div><div id="nest-phys"></div></div>
+    <div class="xsec"><div class="xsh">📐 Maths</div><div id="nest-math"></div></div>
+  </div>
+  <div id="ex-iat" class="panel">
+    <div class="card card-sky" style="margin-bottom:14px"><div style="font-size:12.5px;color:var(--ink2);line-height:1.7"><strong style="color:var(--sky)">IISER Aptitude Test</strong> — 7 IISERs + IISc. 60 Qs · 3 hours. BS-MS 5-year. Stipend ₹12,000/month in final years.</div></div>
+    <div class="xsec"><div class="xsh">🧬 Biology</div><div id="iat-bio"></div></div>
+    <div class="xsec"><div class="xsh">⚗️ Chemistry</div><div id="iat-chem"></div></div>
+    <div class="xsec"><div class="xsh">⚡ Physics</div><div id="iat-phys"></div></div>
+    <div class="xsec"><div class="xsh">📐 Maths</div><div id="iat-math"></div></div>
+  </div>
+</div>
+
+<!-- PHYSICS -->
+<div id="pg-physics" class="page">
+  <div class="phy-hero">
+    <div style="font-size:28px;margin-bottom:6px">⚡</div>
+    <div class="phy-t">Physics is not your enemy.</div>
+    <div class="phy-s">It is a language. You are learning to speak it.<br>Every NEET topper once felt exactly this way 🌿</div>
+  </div>
+  <div class="pquote">"In NEET 2024, ~35 Physics questions had direct parallels in PYQs. That's 140 marks — hiding in plain sight, waiting for you."</div>
+  <div class="sh" style="padding:0"><div class="st" style="font-size:18px">Your Physics Gameplan ✦</div></div>
+  <div class="tip-c fi"><div class="tip-ico">🎯</div><div><div class="tip-tit">PYQs before theory</div><div class="tip-txt">See what NEET actually asks before reading the chapter. You'll realize 70% of questions are doable — fear comes from imagining, not from reading real past papers.</div></div></div>
+  <div class="tip-c fi"><div class="tip-ico">📐</div><div><div class="tip-tit">One formula, understood deeply</div><div class="tip-txt">Take F = ma. Know what each symbol means. Draw it. Derive it. Apply it in 2 MCQs. Then move on. Quality beats memorizing 20 formulas in one sit.</div></div></div>
+  <div class="tip-c fi"><div class="tip-ico">🧩</div><div><div class="tip-tit">Formula wall / phone wallpaper</div><div class="tip-txt">Write all formulas from one chapter on one page. Photograph it as your lock screen. You'll see it 40 times daily without trying. This one habit = 20+ extra marks.</div></div></div>
+  <div class="tip-c fi"><div class="tip-ico">🔁</div><div><div class="tip-tit">3 MCQs minimum, every day</div><div class="tip-txt">Not 30. Just 3 Physics MCQs daily. In 60 days that's 180 solved questions — more than one full exam's worth of practice, built through tiny consistent effort.</div></div></div>
+  <div class="tip-c fi"><div class="tip-ico">📺</div><div><div class="tip-tit">Physics Wallah (Alakh Sir) on YouTube</div><div class="tip-txt">Watch the concept video before reading NCERT. His visual + bilingual approach makes circuits and mechanics feel obvious. Completely free. Changed thousands of lives.</div></div></div>
+  <div class="tip-c fi"><div class="tip-ico">🧠</div><div><div class="tip-tit">Dimensional analysis as your lifeline</div><div class="tip-txt">Forgot a formula in the exam? Derive it using dimensional analysis. This technique alone saves thousands of students from losing marks they would've otherwise gotten.</div></div></div>
+  <div class="tip-c fi"><div class="tip-ico">💯</div><div><div class="tip-tit">Target 100–120 out of 180, not full marks</div><div class="tip-txt">Focus on Electrostatics + Current Electricity + Modern Physics + Optics — these 4 topics can give you 80+ marks. That is more than enough.</div></div></div>
+  <div style="margin-top:16px" class="sh"><div class="st" style="font-size:18px">High-Yield Topics ✦</div><div class="ss">tap to mark complete</div></div>
+  <div id="phy-check"></div>
+</div>
+
+<!-- CHAPTER TOPICS (formerly IQ) -->
+<div id="pg-iq" class="page">
+  <div class="sh"><div class="st">Chapter-Wise Topics ✦</div><div class="ss">must-do · high priority · all exams</div></div>
+  <div class="card card-warm" style="margin-bottom:14px">
+    <div style="font-size:12.5px;color:var(--ink2);line-height:1.7">Every chapter is broken down with the <strong style="color:var(--gold)">most important topics to master</strong>, which exams they appear in, and a study memo. Tap any chapter to expand. Tick off topics as you cover them — it all saves. 🌸</div>
+  </div>
+  <div class="tabs">
+    <button class="tab a" onclick="sw(this,'iq-bio')">🧬 Biology</button>
+    <button class="tab" onclick="sw(this,'iq-chem')">⚗️ Chemistry</button>
+    <button class="tab" onclick="sw(this,'iq-phys')">⚡ Physics</button>
+    <button class="tab" onclick="sw(this,'iq-math')">📐 Maths</button>
+  </div>
+  <div id="iq-bio" class="panel a"></div>
+  <div id="iq-chem" class="panel"></div>
+  <div id="iq-phys" class="panel"></div>
+  <div id="iq-math" class="panel"></div>
+</div>
+
+<!-- COLLEGES -->
+<div id="pg-colleges" class="page">
+  <div class="sh"><div class="st">Colleges & Universities 🏛️</div><div class="ss">India · Abroad · Accommodation</div></div>
+  <div class="tabs">
+    <button class="tab a" onclick="sw(this,'col-neet')">NEET</button>
+    <button class="tab" onclick="sw(this,'col-cuet')">CUET</button>
+    <button class="tab" onclick="sw(this,'col-icar')">ICAR</button>
+    <button class="tab" onclick="sw(this,'col-nest')">NEST/IAT</button>
+    <button class="tab" onclick="sw(this,'col-abroad')">🌍 Abroad</button>
+    <button class="tab" onclick="sw(this,'col-contrast')">India vs Abroad</button>
+  </div>
+  <div id="col-neet" class="panel a"></div>
+  <div id="col-cuet" class="panel"></div>
+  <div id="col-icar" class="panel"></div>
+  <div id="col-nest" class="panel"></div>
+  <div id="col-abroad" class="panel"></div>
+  <div id="col-contrast" class="panel"></div>
+</div>
+
+<!-- FINANCE -->
+<div id="pg-finance" class="page">
+  <div class="sh"><div class="st">Finance & Future 💰</div><div class="ss">loans · scholarships · agencies · courses</div></div>
+  <div class="tabs">
+    <button class="tab a" onclick="sw(this,'fin-loans')">Education Loans</button>
+    <button class="tab" onclick="sw(this,'fin-sch')">Scholarships</button>
+    <button class="tab" onclick="sw(this,'fin-ag')">Study Abroad</button>
+    <button class="tab" onclick="sw(this,'fin-courses')">Courses</button>
+  </div>
+  <div id="fin-loans" class="panel a"></div>
+  <div id="fin-sch" class="panel"></div>
+  <div id="fin-ag" class="panel"></div>
+  <div id="fin-courses" class="panel"></div>
+</div>
+
+</div><!-- end app -->
+
+<nav class="nav">
+  <button class="ni a" onclick="showPg('home',this)"><span class="nic">🏠</span>Home</button>
+  <button class="ni" onclick="showPg('log',this)"><span class="nic">📖</span>Log</button>
+  <button class="ni" onclick="showPg('exams',this)"><span class="nic">📋</span>Exams</button>
+  <button class="ni" onclick="showPg('physics',this)"><span class="nic">⚡</span>Physics</button>
+  <button class="ni" onclick="showPg('iq',this)"><span class="nic">📚</span>Chapters</button>
+  <button class="ni" onclick="showPg('colleges',this)"><span class="nic">🏛️</span>Colleges</button>
+  <button class="ni" onclick="showPg('finance',this)"><span class="nic">💰</span>Finance</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ─── FAIRY SOUND ─── */
+function playFairySound(){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const notes=[523,659,784,1047,1319,1047,784,659,523];
+    notes.forEach((freq,i)=>{
+      const osc=ctx.createOscillator();
+      const gain=ctx.createGain();
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.type='sine';osc.frequency.value=freq;
+      const t=ctx.currentTime+i*0.09;
+      gain.gain.setValueAtTime(0,t);
+      gain.gain.linearRampToValueAtTime(0.18,t+0.04);
+      gain.gain.linearRampToValueAtTime(0,t+0.15);
+      osc.start(t);osc.stop(t+0.18);
+    });
+    // extra sparkle layer
+    [1047,1319,1568,2093].forEach((f,i)=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);
+      o.type='triangle';o.frequency.value=f;
+      const t=ctx.currentTime+0.3+i*0.07;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.1,t+0.03);g.gain.linearRampToValueAtTime(0,t+0.12);
+      o.start(t);o.stop(t+0.15);
+    });
+  }catch(e){}
+}
+
+/* ─── CHAPTER DATA (new!) ─── */
+const CHAPTERS = {
+bio:[
+  {num:'Ch 1',name:'The Living World & Biological Classification',exams:['NEET','CUET','ICAR'],w:'⭐ Must Do',
+   topics:{NEET:['Characteristics of living organisms — growth, reproduction, metabolism, consciousness','Five Kingdom classification — Monera, Protista, Fungi, Plantae, Animalia + key features','Two Kingdom vs Five Kingdom — limitations, comparisons','Binomial nomenclature — ICBN rules, examples'],CUET:['Same as NEET — NCERT Chapter 1 + 2 verbatim'],'ICAR':['Classification systems + features of each kingdom']},
+   memo:'NEET asks 1–2 direct questions from this chapter every year. Memorize distinguishing features of each kingdom. Binomial nomenclature rules come up often.'},
+  {num:'Ch 2',name:'Plant Kingdom',exams:['NEET','CUET','ICAR'],w:'High',
+   topics:{NEET:['Algae — Chlorophyta, Phaeophyta, Rhodophyta + examples','Bryophytes — Liverworts vs Mosses, alternation of generations','Pteridophytes — homosporous vs heterosporous, prothallus','Gymnosperms — naked seeds, Cycas, Pinus anatomy','Angiosperms — monocot vs dicot distinguishing features'],CUET:['NCERT Ch 3 Plant Kingdom — all divisions + examples','Life cycles of Funaria, Selaginella, Pinus (diagrams!)'],'ICAR':['Same as NEET + agricultural importance of plant groups']},
+   memo:'Draw and label all life cycle diagrams — they appear as image-based questions. Focus on alternation of generations terminology.'},
+  {num:'Ch 3',name:'Animal Kingdom',exams:['NEET','CUET','ICAR'],w:'High',
+   topics:{NEET:['Classification criteria: coelom, segmentation, notochord','Porifera, Coelenterata, Platyhelminthes — key examples','Nematoda, Annelida, Arthropoda — distinguishing features','Mollusca, Echinodermata, Hemichordata features','Chordates — Urochordata, Cephalochordata, Vertebrata classes'],CUET:['NCERT Ch 4 — all phyla features + examples','Classification table (levels, features, examples) must be memorized'],'ICAR':['Same as NEET — one table covering all phyla is sufficient']},
+   memo:'Make a classification table: Phylum → Example → Distinguishing Feature → Type of coelom. This takes 1 hour and gives you 3–4 marks.'},
+  {num:'Ch 4',name:'Morphology & Anatomy of Flowering Plants',exams:['NEET','CUET'],w:'Medium',
+   topics:{NEET:['Root systems — tap vs fibrous, modifications with examples','Stem modifications — rhizome, tuber, tendril, thorn','Leaf venation, phyllotaxy, modifications (tendrils, spines, pitcher)','Floral formula + floral diagram (Solanaceae, Fabaceae, Liliaceae)','Anatomy — primary structure of dicot stem, monocot stem, root'],CUET:['Same as NEET — NCERT Ch 5 + 6 fully']},
+   memo:'Floral formulas of the 3 families (Fabaceae, Solanaceae, Liliaceae) are guaranteed NEET questions. Draw and memorize each.'},
+  {num:'Ch 5',name:'Cell: Structure & Functions',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['Prokaryotic vs Eukaryotic cell — all distinguishing features','Cell organelles — Mitochondria, Chloroplast (structure in detail!)','Nucleus — nuclear envelope, nucleolus, chromatin','Ribosome — 70S vs 80S, subunits, antibiotics target','Cytoskeleton — microtubules, microfilaments, intermediate filaments','Cell wall composition — plant vs fungi vs bacteria'],CUET:['Same as NEET — high overlap'],'ICAR':['Same as NEET + economic importance of cell structures'],NEST:['Signal transduction pathways','Organelle biogenesis + protein targeting','Membrane transport — passive, active, facilitated in detail'],IAT:['Cell signaling — receptor types, second messengers','Apoptosis vs Necrosis — molecular mechanisms','Cell cycle regulation — CDKs, cyclins, checkpoints']},
+   memo:'Mitochondria and Chloroplast structures appear as image MCQs every year. The 70S vs 80S ribosome distinction is asked both directly and indirectly (antibiotic action).'},
+  {num:'Ch 6',name:'Biomolecules',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['Carbohydrates — reducing vs non-reducing sugars, linkages','Proteins — primary, secondary, tertiary, quaternary structure','Enzymes — active site, lock-and-key, induced-fit, Km, Vmax','Lipids — saturated vs unsaturated, phospholipid structure','Nucleic acids — DNA vs RNA comparison table','Vitamins — fat vs water soluble, deficiency diseases'],CUET:['Same as NEET'],NEST:['Michaelis-Menten kinetics — derivation and interpretation','Enzyme inhibition — competitive, non-competitive, allosteric','Metabolic regulation — feedback inhibition, allosteric enzymes'],IAT:['Enzyme kinetics graphs — Lineweaver-Burk','Protein folding and chaperones','Coenzymes and cofactors — mechanisms']},
+   memo:'Enzyme kinetics is a NEST/IAT favourite. For NEET, memorize the vitamins table (source, deficiency disease). The Km concept (low Km = high affinity) comes up often.'},
+  {num:'Ch 7',name:'Cell Division — Mitosis & Meiosis',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['Mitosis — all stages with diagram + significance','Meiosis I vs Meiosis II — comparison table','Synapsis, chiasmata, crossing over — location + significance','Cell cycle — G1, S, G2, M phase + duration','Significance of each type — genetic variation, growth'],CUET:['Same as NEET — NCERT Ch 10'],NEST:['Cell cycle checkpoints — G1/S, G2/M, spindle assembly checkpoint','Regulation by CDKs and Cyclins','MPF (Maturation Promoting Factor)','Meiotic errors — aneuploidy, causes of Down syndrome'],IAT:['Same as NEST + cancer cell cycle dysregulation']},
+   memo:'Draw both Mitosis and Meiosis diagrams from memory. Crossing over diagram with chiasmata is a frequent image question. Know the phases by chromosome number.'},
+  {num:'Ch 8',name:'Genetics — Mendelian Inheritance',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['Mendel\'s Laws — dominance, segregation, independent assortment','Punnett squares — dihybrid cross, test cross, back cross','Incomplete dominance, codominance, multiple alleles (ABO blood groups)','Epistasis, pleiotropy — definitions + examples','Chromosomal theory of inheritance — Morgan experiments','Linkage and crossing over — chi-square analysis','Sex determination — XX/XY, ZW/ZZ, haplo-diploid','Sex-linked inheritance — color blindness, hemophilia (X-linked)'],CUET:['Same as NEET — full chapter'],NEST:['Chi-square test — application + interpretation','Complementation tests for allelism','Quantitative genetics — polygenic traits, heritability'],IAT:['Hardy-Weinberg equilibrium — calculating allele frequencies after selection','Population genetics problems','Epigenetics — DNA methylation, histone modification']},
+   memo:'Genetics gives 6–8 marks in NEET. Punnett squares must be drawn for every problem. Learn sex-linked cross patterns by heart — they always appear.'},
+  {num:'Ch 9',name:'Molecular Basis of Inheritance (Molecular Biology)',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['DNA structure — B-DNA, A-DNA, Z-DNA differences','DNA replication — leading/lagging strand, enzymes (helicase, primase, DNA Pol I/III, ligase)','Transcription — promoter, RNA Pol, mRNA processing in eukaryotes','Translation — initiation, elongation, termination codons','Genetic code properties — universal, degenerate, non-ambiguous','Gene regulation — lac operon (full mechanism in detail)','Human Genome Project — key findings, significance'],CUET:['Same as NEET'],NEST:['Post-transcriptional processing — splicing, 5\' cap, 3\' poly-A','Epigenetic regulation — histone modification, DNA methylation','RNA interference — siRNA mechanism','CRISPR-Cas9 — basic mechanism'],IAT:['Same as NEST + gene expression regulation at multiple levels','Chromatin remodeling complexes']},
+   memo:'The lac operon comes up every year in NEET. Know it in full — inducer, operator, repressor, structural genes, all 3 states. DNA replication enzymes must be memorized with their specific roles.'},
+  {num:'Ch 10',name:'Biotechnology: Principles & Applications',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['Tools — restriction enzymes (types + action), vectors (plasmid, phage, cosmid, BAC)','rDNA technology steps — isolation, cutting, ligation, transformation, selection','PCR — steps, components, applications','Gel electrophoresis — principle + interpretation','Genetic engineering applications — insulin production, Golden Rice, BT cotton','BT toxin — mechanism, safety','Gene therapy — somatic vs germ line, ADA deficiency example','ELISA principle + application','Transgenic organisms — examples + applications'],CUET:['Same as NEET — high scoring'],NEST:['Yeast two-hybrid system','DNA microarrays — principle + application','Proteomics approaches'],IAT:['CRISPR applications — therapeutic, agricultural','Synthetic biology basics','Bioinformatics tools — BLAST, sequence alignment']},
+   memo:'Biotechnology is 5–7 marks in NEET and nearly all questions come from NCERT Chapters 11–12 verbatim. BT toxin mechanism must be explained in steps (crystalline protein → alkaline gut → activated toxin → membrane pores). Master this chapter.'},
+  {num:'Ch 11',name:'Human Physiology — Digestion',exams:['NEET','CUET','ICAR'],w:'⭐ Must Do',
+   topics:{NEET:['Alimentary canal — structure and functions of each region','Digestive enzymes — source, substrate, product (full table)','Absorption mechanisms — active, passive, facilitated diffusion in intestine','Disorders — constipation, diarrhoea, jaundice, vomiting','Liver functions (bile composition, glycogen storage, detoxification)'],CUET:['Same as NEET'],'ICAR':['Same as NEET + digestive enzymes in livestock']},
+   memo:'Make a table: Enzyme → Secreted by → Acts on → Product. This covers almost all digestion questions. Jaundice mechanism (bilirubin) comes up every year.'},
+  {num:'Ch 12',name:'Human Physiology — Breathing & Circulation',exams:['NEET','CUET','ICAR'],w:'⭐ Must Do',
+   topics:{NEET:['Respiratory volumes — TV, IRV, ERV, RV, TLC, VC (all values!)','Oxygen dissociation curve — Bohr effect, factors affecting','CO2 transport — carbamino-hemoglobin, bicarbonate (70%), dissolved (7%)','Heart anatomy — chambers, valves, conducting system','Cardiac cycle — systole, diastole, heart sounds (lub-dub)','ECG — components + clinical significance','Blood pressure regulation — baroreceptors, chemoreceptors'],CUET:['Same as NEET'],'ICAR':['Same + cardiac output = HR × SV formula applications']},
+   memo:'Respiratory volumes must be memorized with numerical values (TV=500mL, TLC=6000mL etc) — NEET asks exact numbers. ECG waveform (P,QRS,T) interpretation is tested annually.'},
+  {num:'Ch 13',name:'Excretion & Neural/Chemical Coordination',exams:['NEET','CUET','ICAR'],w:'⭐ Must Do',
+   topics:{NEET:['Nephron structure — detailed diagram with all parts labeled','Urine formation — ultrafiltration, selective reabsorption, secretion + osmolarity','Loop of Henle — counter-current mechanism','Regulation — ADH, aldosterone, renin-angiotensin','Neural tissue — neurons (types), glial cells','Resting membrane potential + action potential mechanism (Na/K pump)','Synapse — types, neurotransmitters (ACh, dopamine, serotonin)'],CUET:['Same as NEET'],'ICAR':['Same + kidney function tests (GFR, creatinine)']},
+   memo:'The nephron diagram must be drawn from memory. ADH and aldosterone are the most asked hormones in this chapter. Know their stimulus, site of action, and effect.'},
+  {num:'Ch 14',name:'Reproduction in Plants & Humans',exams:['NEET','CUET','ICAR'],w:'⭐ Must Do',
+   topics:{NEET:['Asexual reproduction — vegetative propagation, spores, fragmentation','Sexual reproduction in flowering plants — flower structure, pollen grain structure','Pollination types + adaptations','Double fertilization — mechanism + significance (endosperm formation)','Embryo development — globular → heart → torpedo → mature','Male reproductive system — testis, spermatogenesis','Female reproductive system — ovary, folliculogenesis, oogenesis','Menstrual cycle — FSH, LH, estrogen, progesterone levels at each phase','Fertilization → implantation → embryonic development','Placenta — structure and functions'],CUET:['Same as NEET'],'ICAR':['Same + reproductive technologies in livestock (AI, embryo transfer)']},
+   memo:'Menstrual cycle hormones is a guaranteed question in every NEET. Draw the graph showing FSH/LH/Estrogen/Progesterone levels across the 28-day cycle. Double fertilization (2 sperm + egg + polar nuclei) must be explained precisely.'},
+  {num:'Ch 15',name:'Evolution & Ecology',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['Origin of life — Miller-Urey experiment, Oparin-Haldane hypothesis','Evidence for evolution — fossil record, comparative anatomy (homologous/analogous), embryology','Darwin\'s natural selection — variation, struggle, selection, fitness','Modern Synthetic Theory (Neo-Darwinism)','Hardy-Weinberg principle — allele frequencies, conditions + violations','Speciation — allopatric, sympatric','Human evolution timeline — Homo habilis → H. erectus → H. sapiens','Ecosystem structure — producers, consumers, decomposers','Energy flow — 10% law, ecological pyramids (number, biomass, energy)','Biogeochemical cycles — Carbon, Nitrogen, Phosphorus','Biodiversity — hotspots, IUCN categories, in-situ/ex-situ conservation'],CUET:['Same as NEET'],NEST:['Phylogenetic analysis — cladograms, parsimony','Population ecology — logistic growth, r vs K strategists','Community ecology — succession, climax community'],IAT:['Coevolution — pollinator-plant, predator-prey coevolution','Island biogeography theory','Game theory in evolution — evolutionarily stable strategies']},
+   memo:'Hardy-Weinberg is tested both conceptually and mathematically. Know the 5 conditions for equilibrium and what happens when each is violated. Biodiversity hotspots (34 globally, 4 in India) must be memorized.'},
+],
+chem:[
+  {num:'Ch 1',name:'Some Basic Concepts of Chemistry',exams:['NEET','CUET'],w:'Medium',
+   topics:{NEET:['Mole concept — molar mass, Avogadro number, % composition','Empirical vs molecular formula from data','Stoichiometry — limiting reagent, % yield calculations'],CUET:['Same + SI units, significant figures']},
+   memo:'Quick chapter — 1–2 questions in NEET. Master mole calculations: moles = mass/molar mass = volume/22.4L (at STP) = N/6.022×10²³.'},
+  {num:'Ch 2',name:'Atomic Structure',exams:['NEET','CUET','NEST','IAT'],w:'High',
+   topics:{NEET:['Bohr model — energy levels, radius formula (Bohr radius), limitations','Quantum numbers — principal (n), azimuthal (l), magnetic (ml), spin (ms)','Orbital shapes — s, p, d with diagrams','Aufbau principle, Pauli exclusion principle, Hund\'s rule','Electronic configurations — exceptions (Cr, Cu, Pd)','Photoelectric effect — threshold frequency, stopping potential','De Broglie wavelength formula — λ = h/mv, applications'],CUET:['Same as NEET'],NEST:['Heisenberg uncertainty principle — derivation + application','Wave functions (ψ) — nodes, antinodes, radial distribution','Quantum mechanical model of atom'],IAT:['Same as NEST + Zeeman effect, spin-orbit coupling basics']},
+   memo:'Quantum numbers determine orbital address. Practice writing ground state and excited state configurations. Exceptions (Cr = [Ar]3d⁵4s¹, Cu = [Ar]3d¹⁰4s¹) are asked directly.'},
+  {num:'Ch 3',name:'Chemical Bonding & Molecular Structure',exams:['NEET','CUET','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['Lewis structures + formal charge calculation','VSEPR theory — geometry prediction for all cases','Hybridization (sp, sp², sp³, sp³d, sp³d², sp³d³) + examples','Sigma vs pi bonds — characteristics, rotation','Dipole moment — bond moment vs molecular moment','Resonance structures — benzene, ozone, CO₃²⁻','Hydrogen bonding — inter vs intramolecular, effects on properties','Metallic bonding — electron sea model'],CUET:['Same as NEET'],NEST:['MO theory — bonding/antibonding, bond order for O₂, N₂, F₂, NO, CO','Valence bond theory vs MO theory comparison','HOMO-LUMO concept in organic reactions'],IAT:['Same as NEST + frontier molecular orbital theory','Aromaticity — Hückel rule, aromatic, antiaromatic, non-aromatic']},
+   memo:'NEET asks hybridization of at least 2 molecules every year. XeF₂, XeF₄, XeF₆, SF₆, PCl₅ are favorites. MO theory is NEST/IAT specific — bond order calculation for O₂ (paramagnetic) is a classic.'},
+  {num:'Ch 4',name:'Chemical Kinetics',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['Rate expression — rate = k[A]ⁿ[B]ᵐ, determining order from data','Integrated rate laws — zero, first, second order (all formulas)','Half-life — zero order (t½=A₀/2k), first order (t½=0.693/k)','Arrhenius equation — k = Ae^(-Ea/RT), activation energy from graph','Temperature effect on rate — 10°C rule (rate doubles)','Collision theory + transition state theory basics'],CUET:['Same as NEET'],NEST:['Enzyme kinetics — Michaelis-Menten as a parallel to chemical kinetics','Catalysis mechanisms — acid-base, enzyme, heterogeneous'],IAT:['Steady state approximation for complex reactions','Pre-equilibrium method']},
+   memo:'Integrated rate law problems appear in NEET every year. Practice calculating k from initial/final concentrations for first-order reactions. The ln([A₀]/[A]) = kt formula is the most used.'},
+  {num:'Ch 5',name:'Thermodynamics & Thermochemistry',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['First Law — ΔU = q + w, work done by/on gas','Hess\'s Law — enthalpy of reactions from formation enthalpies','Bond enthalpies — using to calculate ΔH of reactions','Second Law — entropy, spontaneity conditions','Gibbs Free Energy — ΔG = ΔH − TΔS, ΔG° = −RT ln K','Third Law + standard entropy','Kirchhoff\'s Law — temperature dependence of ΔH'],CUET:['Same as NEET'],NEST:['Maxwell-Boltzmann distribution','Statistical thermodynamics basics','Carnot efficiency for reversible engines'],IAT:['Clausius-Clapeyron equation','Phase diagrams interpretation']},
+   memo:'ΔG = ΔH − TΔS is the most versatile formula in this chapter. Know all 4 cases (+ and − combinations of ΔH and ΔS) and what conditions make the reaction spontaneous.'},
+  {num:'Ch 6',name:'Equilibrium & Electrochemistry',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['Kp vs Kc relationship — Kp = Kc(RT)^Δn','Le Chatelier\'s principle — all effects','Ionic equilibrium — Kw, pH, pOH, Ka, Kb, pKa','Buffer solutions — Henderson-Hasselbalch equation','Solubility product (Ksp) + common ion effect','Electrochemical cell vs electrolytic cell distinction','EMF of cell — standard electrode potential (SHE = 0V)','Nernst equation — E = E° − (0.0592/n)log Q','Faraday\'s laws — m = ZIt, m = (M/nF)×It','Kohlrausch\'s law — molar conductivity at infinite dilution'],CUET:['Same as NEET'],NEST:['Pourbaix diagrams — pH vs potential','Electrochemical corrosion mechanisms'],IAT:['Concentration cells + EMF derivation','Transference number + Hittorf method']},
+   memo:'Nernst equation problems are in every NEET exam. Practice: given E°cell and concentrations, calculate E. The log term always uses [products]/[reactants] — same as Keq.'},
+  {num:'Ch 7',name:'Organic Chemistry — Foundation',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['IUPAC nomenclature — priority order for functional groups','Isomerism — structural, conformational, geometric (E/Z), optical (R/S)','Inductive effect (−I, +I), Resonance, Hyperconjugation — definitions + applications','Reaction intermediates — carbocation, carbanion, free radical, carbene','Electronic effects on reactivity + acidity/basicity','Aromaticity — benzene, heterocyclic aromatic compounds'],CUET:['Same as NEET'],NEST:['Stereoelectronic effects — orbital overlap requirements','Neighboring group participation','Isotope effects — kinetic and equilibrium'],IAT:['Stereochemistry of reactions — retention, inversion, racemization','Conformational analysis of cyclohexane derivatives']},
+   memo:'IUPAC naming with priority groups must be mastered — NEET tests this every year. The order: −COOH > −SO₃H > −CHO > −C=O > −OH > −NH₂ > −C≡N... Practice until automatic.'},
+  {num:'Ch 8',name:'Organic Reactions — Mechanisms',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['SN1 vs SN2 — conditions, stereochemistry, rate, substrate preference','E1 vs E2 — Zaitsev vs Hofmann elimination','Addition reactions — electrophilic (Markovnikov), nucleophilic, free radical','Oxidation-reduction in organic — oxidation state changes','Named reactions — Aldol, Cannizzaro, Clemmensen, Wolff-Kishner, Perkin, Reimer-Tiemann','Benzene electrophilic aromatic substitution — mechanism steps','Nucleophilic aromatic substitution — conditions'],CUET:['Same as NEET'],NEST:['Curly arrow mechanisms — complete electron pushing','Cycloaddition reactions — Diels-Alder (+6π, 4s+2s)','Pericyclic reactions overview'],IAT:['Frontier molecular orbital theory in reactions','Orbital symmetry — Woodward-Hoffmann rules (basic)']},
+   memo:'Named reactions are 2–3 marks in NEET. Build a named reaction table: Reaction name → Reactants → Conditions → Product → Key feature. 15 named reactions minimum.'},
+  {num:'Ch 9',name:'d & f Block + Coordination Chemistry',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['d-block trends — atomic radius, ionization enthalpy, color, magnetism, catalysis','Important compounds — K₂Cr₂O₇ (oxidation state, reactions), KMnO₄ (reactions in acidic/basic/neutral)','f-block — lanthanides vs actinides comparison','Coordination compounds — IUPAC naming (complete rules)','Werner\'s theory — primary vs secondary valency','Crystal Field Theory — high spin vs low spin, CFSE','Coordination isomers — all types with examples'],CUET:['Same as NEET'],NEST:['MO theory for metal complexes — d-orbital overlap','Trans effect in substitution reactions','Organometallic compounds basics'],IAT:['Electron counting in organometallics','18-electron rule application']},
+   memo:'K₂Cr₂O₇ and KMnO₄ reactions appear in NEET every year without exception. Write out all their reactions with different substrates and conditions.'},
+  {num:'Ch 10',name:'p-Block Elements',exams:['NEET','CUET','ICAR'],w:'⭐ Must Do',
+   topics:{NEET:['Group 15 — allotropes of P, oxidation states, N₂O to N₂O₅ structures','Group 16 — allotropes of S, ozone structure + role, H₂SO₄ manufacture','Group 17 — interhalogen compounds, bleaching powder, chlorine oxyacids','Group 18 — noble gas compounds (XeF₂, XeF₄, XeF₆) structures','Phosphorus oxoacids — H₃PO₃ vs H₃PO₄ (basicity difference)','Halides — PCl₃ vs PCl₅ hydrolysis products'],CUET:['Same as NEET'],'ICAR':['Same as NEET + industrial applications of p-block compounds']},
+   memo:'Draw XeF₂ (linear), XeF₄ (square planar), XeF₆ (distorted octahedral) structures. P₄O₁₀ and P₄O₆ structures. The phosphorus oxoacid basicity trick: count P-OH bonds.'},
+],
+phys:[
+  {num:'Ch 1',name:'Electrostatics',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['Coulomb\'s law — F = kq₁q₂/r², medium effect (ε)','Electric field — lines of force, properties, superposition','Gauss\'s Law — applications: sphere, infinite plane, line charge','Electric potential — V = kq/r, relation to E: E = -dV/dr','Potential energy of system of charges','Conductors in electrostatic field — shielding, cavity theorem','Capacitance — parallel plate: C = ε₀A/d, series/parallel combinations','Energy stored in capacitor — U = ½CV² = ½QV = Q²/2C'],CUET:['Same as NEET'],NEST:['Multipole expansion — dipole, quadrupole moments','Electric field of dipole (on axis + equatorial positions)','Conductors with dielectrics — polarization, displacement field D','Capacitors with multiple dielectrics'],IAT:['Laplace and Poisson equations (concept level)','Image charges method','Electrostatic boundary conditions']},
+   memo:'Gauss\'s Law applications must be memorized — for a sphere, ∮E·dA = Q_enc/ε₀. The 3 capacitor energy formulas are ALL tested — know when to use each one.'},
+  {num:'Ch 2',name:'Current Electricity',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['Ohm\'s law — V = IR, resistivity ρ and its temperature dependence','Resistance combinations — series (R₁+R₂), parallel (1/R₁+1/R₂), Y-Δ conversion','Kirchhoff\'s Laws (KCL + KVL) — complex circuit problems','Wheatstone Bridge — balanced condition, Wheat bridge vs Meter bridge','Potentiometer — comparing EMFs, finding internal resistance','Power dissipation — P = V²/R = I²R, maximum power transfer','Cell combinations — EMF and internal resistance in series/parallel'],CUET:['Same as NEET'],NEST:['Non-linear circuit elements — diode I-V characteristics','Network theorems — Thevenin, Norton, superposition'],IAT:['Transient behavior of RC circuits','RC time constant — charging/discharging curves']},
+   memo:'Kirchhoff\'s laws problems: always define current directions first, then write node equations (KCL) and loop equations (KVL). Wheatstone bridge balanced: P/Q = R/S. Practice 5 problems daily.'},
+  {num:'Ch 3',name:'Magnetism & Electromagnetic Induction',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['Biot-Savart Law — B for straight wire, circular loop, solenoid','Ampere\'s Circuital Law — for solenoid and toroid','Force on moving charge — F = qv × B, circular motion in field','Force on current-carrying conductor — F = IL × B, Torque on loop','Magnetic moment, Bohr magneton','Faraday\'s Law — EMF = -dΦ/dt, Lenz\'s Law','Self inductance (L) and Mutual inductance (M)','EMF of rotating coil — ε = NBAω sinωt','AC generator principle','Transformer — turns ratio, efficiency, power transmission'],CUET:['Same as NEET'],NEST:['Magneto-statics — Biot-Savart derivation for finite wire','Electromagnetic waves — Maxwell\'s equations (conceptual)','Displacement current — its necessity + derivation'],IAT:['Maxwell\'s equations — Integral and differential form','Energy stored in magnetic field — U = ½LI²','Eddy currents + applications']},
+   memo:'F = qv × B — direction by right-hand rule or cross product. The radius of circular motion: r = mv/qB (important formula!). AC generator: draw it, derive ε = NBAω sinωt from Faraday.'},
+  {num:'Ch 4',name:'Modern Physics — Dual Nature, Atoms, Nuclei',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['Photoelectric effect — threshold frequency, work function, stopping potential','Einstein\'s photoelectric equation — eV₀ = hν − φ','de Broglie wavelength — λ = h/mv = h/√(2mKE)','Davisson-Germer experiment','Bohr model — energy of orbit En = -13.6/n² eV, radius rn = 0.529n² Å','Hydrogen spectrum — Lyman (UV), Balmer (visible), Paschen (IR)','Nuclear size, mass, binding energy','Radioactivity — α, β, γ decay equations, laws','Radioactive decay — N = N₀e^(-λt), half-life t½ = 0.693/λ','Nuclear fission + fusion, mass defect, Q-value','Semiconductor doping — n-type, p-type, diode characteristics','Logic gates — AND, OR, NOT, NAND, NOR, XOR (all truth tables)'],CUET:['Same as NEET'],NEST:['Wave functions of hydrogen atom — 1s, 2s, 2p shapes','Quantum tunneling — barrier penetration probability','Nuclear shell model basics'],IAT:['Relativistic quantum mechanics concepts','Nuclear binding energy curve — region of stability','Neutrino physics basics']},
+   memo:'Nuclear decay calculations appear in every NEET. Practice: if t½ = 8 days, after 32 days = 4 half-lives → (½)⁴ = 1/16 remains. De Broglie wavelength for electrons accelerated through V volts: λ = 1.226/√V nm.'},
+  {num:'Ch 5',name:'Optics — Ray & Wave',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEET:['Mirror formula — 1/v + 1/u = 1/f, magnification = -v/u','Refraction — Snell\'s law, critical angle, TIR applications','Lens formula — 1/v − 1/u = 1/f (sign convention!), power P = 1/f','Combination of lenses + lens maker\'s equation','Prism — deviation, minimum deviation, dispersive power','Optical instruments — microscope (formula + magnification), telescope','Young\'s YDSE — fringe width β = λD/d, coherence condition','Single slit diffraction — central maximum width = 2λ/a','Polarization — Brewster\'s angle, Malus\'s Law I = I₀cos²θ'],CUET:['Same as NEET'],NEST:['Diffraction grating — d sinθ = mλ, resolving power','Coherence — temporal and spatial coherence','Thin film interference — soap films, colors in reflected/transmitted light'],IAT:['Optical fiber communication — modes, numerical aperture','Holography principle','Aberrations in lenses — chromatic, spherical']},
+   memo:'The sign convention in optics is where most students lose marks. Use New Cartesian Sign Convention consistently. Lens formula: 1/f = 1/v − 1/u. Mirror formula: 1/f = 1/v + 1/u. They look similar but aren\'t.'},
+  {num:'Ch 6',name:'Mechanics — Motion, Forces, Energy',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'High',
+   topics:{NEET:['Kinematics — SUVAT equations, projectile motion (max range, max height, time)','Newton\'s Laws — inertial frames, normal force, pseudo-force','Friction — static, kinetic, rolling; coefficient of friction applications','Circular motion — centripetal force = mv²/r, banking of roads','Work-energy theorem — W = ΔKE, conservative forces + PE','Momentum conservation — elastic + inelastic collisions','Centre of mass — position, velocity, acceleration','Rotational motion — torque τ = r × F, MOI for different bodies','Angular momentum L = Iω, conservation','Rolling without slipping — v = Rω, KE = ½mv² + ½Iω²'],CUET:['Same as NEET'],NEST:['Lagrangian mechanics — generalized coordinates (conceptual)','Constraint forces — normal force derivation','Non-inertial frames — fictitious forces, Coriolis effect'],IAT:['Rigid body dynamics — Euler angles','Variational mechanics — principle of least action']},
+   memo:'MOI must be memorized for standard bodies: Rod (ML²/3 about end, ML²/12 about center), Disk (MR²/2), Ring (MR²), Sphere (2MR²/5). These appear in 1–2 questions each year.'},
+  {num:'Ch 7',name:'Thermodynamics (Physics)',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'High',
+   topics:{NEET:['Zeroth Law — thermal equilibrium, temperature','First Law — ΔU = Q − W, sign conventions','Thermodynamic processes — isothermal, adiabatic, isobaric, isochoric (P-V diagrams)','Heat capacities — Cp, Cv, γ = Cp/Cv, Mayer\'s relation Cp−Cv = R','Carnot engine — efficiency η = 1 − T₂/T₁','Second Law — Kelvin-Planck and Clausius statements','Entropy — concept, ΔS for irreversible processes'],CUET:['Same as NEET'],NEST:['Statistical mechanics — Boltzmann factor, partition function','Maxwell-Boltzmann speed distribution — most probable, mean, rms speeds','Free energy minimization'],IAT:['Onsager relations — irreversible thermodynamics','Fluctuation-dissipation theorem (conceptual)']},
+   memo:'Carnot efficiency is asked in every exam. η = 1 − T_cold/T_hot (temperatures must be in Kelvin!). For an adiabatic process: TV^(γ-1) = constant and PV^γ = constant — derive which one to use from context.'},
+  {num:'Ch 8',name:'Gravitation & SHM',exams:['NEET','CUET','ICAR','NEST','IAT'],w:'Medium',
+   topics:{NEET:['Newton\'s Law of Gravitation — F = Gm₁m₂/r²','Gravitational field and potential','Escape velocity — v_esc = √(2GM/R) = 11.2 km/s for Earth','Orbital velocity — v_orb = √(GM/r)','Kepler\'s Laws — especially T² ∝ r³','Geostationary vs polar orbits','SHM — x = A sinωt, v = ω√(A²−x²)','Energy in SHM — KE = ½mω²(A²−x²), PE = ½mω²x², total = ½mω²A²','Spring-mass and simple pendulum — time periods'],CUET:['Same as NEET'],NEST:['Gravitational waves — detection principle (LIGO)','Tidal forces + Roche limit','Shell theorem — gravitational inside/outside hollow sphere'],IAT:['Effective potential in orbits','Gravitational lensing (concept)']},
+   memo:'SHM energy: KE is maximum at equilibrium (x=0), PE is maximum at extremes (x=±A). Total energy = ½mω²A² (constant). The pendulum period T = 2π√(L/g) is independent of mass and amplitude (for small oscillations).'},
+],
+math:[
+  {num:'Ch 1',name:'Calculus — Differential',exams:['NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEST:['Limits — ε-δ definition, standard limits (sinx/x, (1+1/n)ⁿ, (aⁿ-bⁿ)/(a-b))','Continuity and differentiability — IVT, MVT, Rolle\'s theorem','Differentiation — chain rule, product rule, quotient rule','Implicit differentiation + parametric differentiation','Applications — maxima/minima, concavity, inflection points','L\'Hôpital\'s Rule — 0/0, ∞/∞ indeterminate forms'],IAT:['Same as NEST + Taylor/Maclaurin series','Partial derivatives — basics','Total differential']},
+   memo:'Maxima/minima problems: find f\'(x) = 0, then check f\'\'(x). If f\'\'(x) < 0, it\'s a maximum; if f\'\'(x) > 0, it\'s a minimum. The standard limits must be memorized for limit problems.'},
+  {num:'Ch 2',name:'Calculus — Integral',exams:['NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEST:['Standard integrals — ∫xⁿ, ∫sinx, ∫eˣ, ∫1/x, ∫1/(x²+a²)','Integration by parts — ∫u dv = uv − ∫v du (ILATE rule)','Substitution method — trigonometric substitutions','Partial fractions — linear, quadratic, repeated factors','Definite integrals — properties, area under curves','Improper integrals — convergence'],IAT:['Same as NEST + double and triple integrals (concept)','Fourier series (concept level)']},
+   memo:'ILATE rule for integration by parts: Inverse trig, Logarithm, Algebraic, Trigonometric, Exponential — pick the first category as u. Area between curves: ∫(f(x) − g(x))dx over the intersection interval.'},
+  {num:'Ch 3',name:'Algebra — Matrices, Determinants, Complex Numbers',exams:['NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEST:['Matrix operations — addition, multiplication, transpose, inverse','Determinant — cofactor expansion, properties','Eigenvalues + eigenvectors — characteristic equation','Cayley-Hamilton theorem — A satisfies its own characteristic equation','Complex numbers — Argand plane, modulus, argument','De Moivre\'s theorem — (cosθ + i sinθ)ⁿ = cos(nθ) + i sin(nθ)','Roots of unity — n-th roots, cube roots'],IAT:['Same as NEST + diagonalization of matrices','Gram-Schmidt orthogonalization (concept)','Hermitian and unitary matrices']},
+   memo:'Eigenvalue problems: det(A − λI) = 0. Practice 2×2 and 3×3 matrices. De Moivre\'s theorem is used to find roots of complex numbers and sum trigonometric series.'},
+  {num:'Ch 4',name:'Coordinate Geometry — Conics',exams:['NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEST:['Circle — standard equation, tangent, normal, chord of contact','Parabola — y² = 4ax, focus, directrix, tangent at (at², 2at)','Ellipse — x²/a² + y²/b² = 1, eccentricity, foci, latus rectum','Hyperbola — x²/a² − y²/b² = 1, asymptotes y = ±(b/a)x','Parametric equations for each conic','Tangent conditions — when does y = mx + c touch the conic?'],IAT:['Same as NEST + polar equation of conics','Rotating and translating axes','Confocal conics']},
+   memo:'For all conics: know (a) standard equation, (b) eccentricity formula, (c) tangent equation in slope form (y = mx + c, and condition for tangency), (d) focal chord properties.'},
+  {num:'Ch 5',name:'Probability, Statistics & Combinatorics',exams:['NEST','IAT'],w:'⭐ Must Do',
+   topics:{NEST:['Permutations — ⁿPᵣ = n!/(n-r)!, multinomial coefficient','Combinations — ⁿCᵣ = n!/(r!(n-r)!), Pascal\'s triangle, Binomial theorem','Conditional probability — P(A|B) = P(A∩B)/P(B)','Bayes\' theorem — full form + applications','Distributions — Binomial, Poisson, Normal (properties, not derivation)','Expectation, variance, standard deviation'],IAT:['Same as NEST + joint distributions','Markov chains (concept)','Hypothesis testing (concept)']},
+   memo:'Bayes\' theorem is the single most important result in probability for NEST/IAT. Practice medical diagnosis problems (sensitivity, specificity, PPV) — these are exact NEST-style applications.'},
+]
+};
+
+/* ─── ALL OTHER DATA (kept from V3) ─── */
+const D={
+neetBot:[{n:'Genetics — DNA Structure, Replication, Transcription, Translation',w:'s'},{n:'Genetics — Mendelian Laws, Codominance, Linkage, Epistasis, Mutations',w:'s'},{n:'Biotechnology — Principles, rDNA Technology, PCR, Restriction Enzymes',w:'s'},{n:'Biotechnology Applications — GMO, BT Crops, Gene Therapy, ELISA',w:'s'},{n:'Reproduction in Flowering Plants — Pollination, Double Fertilization, Embryology',w:'h'},{n:'Cell Biology — Cell Cycle, Mitosis, Meiosis (diagrams mandatory)',w:'h'},{n:'Ecology — Ecosystem, Energy Flow, Productivity, Nutrient Cycles',w:'h'},{n:'Biodiversity & Conservation — Hotspots, IUCN categories, in-situ/ex-situ',w:'h'},{n:'Plant Kingdom — all divisions: Algae to Angiosperms with examples',w:'m'},{n:'Plant Physiology — Photosynthesis (Light + Dark reactions, Z-scheme)',w:'m'},{n:'Plant Physiology — Respiration (Glycolysis, Krebs, ETC, ATP count)',w:'m'},{n:'Plant Growth & Hormones — Auxins, GAs, Cytokinins, ABA, Ethylene',w:'m'},{n:'Morphology of Flowering Plants — Floral formulae (3 families)',w:'l'},{n:'Anatomy — Primary structure dicot/monocot stem + root',w:'l'}],
+neetZoo:[{n:'Human Physiology — Digestion + all enzyme table',w:'s'},{n:'Human Physiology — Breathing, Gas Exchange, Respiratory volumes',w:'s'},{n:'Human Physiology — Body Fluids, Circulation, ECG, Blood groups',w:'s'},{n:'Human Physiology — Excretion: Nephron, urine formation, ADH, Aldosterone',w:'s'},{n:'Human Physiology — Neural Control, Action potential, Synapse',w:'s'},{n:'Human Reproduction — Male + Female anatomy, spermatogenesis, oogenesis',w:'s'},{n:'Reproductive Health — Contraception types, STDs, IVF, ART',w:'h'},{n:'Origin & Evolution — Theories, Hardy-Weinberg, Hominid evolution timeline',w:'h'},{n:'Human Health & Disease — Immunity (active/passive), Cancer, AIDS, Drugs',w:'h'},{n:'Microbes in Human Welfare — Biogas, Sewage treatment, Antibiotics',w:'h'},{n:'Animal Kingdom — All phyla features + distinguishing characteristics',w:'m'},{n:'Structural Organisation in Animals — Earthworm, Cockroach (labeled diagrams)',w:'m'},{n:'Biomolecules — Enzyme kinetics, Protein structure levels',w:'m'},{n:'Enhancement in Food Production — Animal Husbandry, Aquaculture',w:'l'}],
+neetChem:[{n:'Chemical Bonding — VSEPR, Hybridization, MO Theory (O₂, N₂, F₂)',w:'s'},{n:'Coordination Compounds — IUPAC, Crystal Field Theory, Isomerism',w:'s'},{n:'Organic Reactions — SN1, SN2, E1, E2, addition, elimination mechanisms',w:'s'},{n:'Carbonyl Compounds — Aldehydes, Ketones, Carboxylic acids all reactions',w:'s'},{n:'Chemical Kinetics — Rate laws, Integrated equations, Arrhenius, t½',w:'h'},{n:'Electrochemistry — EMF, Nernst equation, Faraday\'s laws, conductance',w:'h'},{n:'Hydrocarbons — Alkanes, Alkenes, Alkynes, Aromaticity, named reactions',w:'h'},{n:'p-Block Elements — Groups 15,16,17,18: all reactions + allotropes',w:'h'},{n:'d & f Block + Coordination Chemistry — K₂Cr₂O₇, KMnO₄ reactions',w:'h'},{n:'Thermodynamics — Laws, Hess\'s, Entropy, Gibbs Free Energy ΔG = ΔH − TΔS',w:'m'},{n:'Equilibrium — Le Chatelier, Kp vs Kc, Buffer, pH, Ksp',w:'m'},{n:'Solutions — Colligative Properties, Raoult\'s Law, van\'t Hoff factor',w:'m'},{n:'Amines — Basicity, reactions, Diazonium salts, azo coupling',w:'m'},{n:'Biomolecules — Carbohydrates, Proteins, Vitamins, Nucleic Acids',w:'l'},{n:'Polymers + Chemistry in Everyday Life',w:'l'}],
+neetPhys:[{n:'Electrostatics — Coulomb, Gauss\'s Law, Potential, Capacitors (all formulas)',w:'s'},{n:'Current Electricity — Ohm\'s, Kirchhoff\'s, Wheatstone Bridge, Potentiometer',w:'s'},{n:'Moving Charges & Magnetism — Biot-Savart, Ampere, Force on wire/charge',w:'s'},{n:'Modern Physics — Photoelectric, de Broglie, Bohr model, X-rays',w:'s'},{n:'Nuclei — Radioactive decay, Nuclear reactions, Binding energy, Q-value',w:'s'},{n:'Semiconductors — PN junction, Diodes, Zener, Transistor, Logic Gates',w:'s'},{n:'Ray Optics — Mirror/Lens formula, TIR, Optical instruments',w:'h'},{n:'Wave Optics — Young\'s YDSE, Diffraction, Polarization, Brewster\'s',w:'h'},{n:'EMI — Faraday, Lenz, Self + Mutual inductance, AC generator',w:'h'},{n:'Alternating Current — RMS, RLC circuits, Resonance, Transformers',w:'h'},{n:'Thermodynamics — All four laws, Processes, Carnot efficiency',w:'h'},{n:'Laws of Motion — Newton\'s 3 laws, Friction, Circular motion',w:'m'},{n:'Work, Energy & Power — Conservative forces, Collisions',w:'m'},{n:'Rotational Motion — Torque, MOI table, Rolling without slipping',w:'m'},{n:'Kinematics — SUVAT, Projectile motion, Relative velocity',w:'m'},{n:'Gravitation — Kepler\'s laws, Escape velocity, Orbital velocity',w:'m'},{n:'Oscillations — SHM energy, Spring-mass, Pendulum',w:'l'},{n:'Waves — Standing waves, Beats, Doppler Effect',w:'l'}],
+cuetBio:[{n:'Entire NCERT Class 12 Biology (same as NEET Bio)',w:'s'},{n:'Genetics + Biotechnology (identical to NEET — high score zone)',w:'s'},{n:'Human Physiology all systems (same priority as NEET)',w:'s'},{n:'Ecology + Biodiversity (same as NEET)',w:'h'},{n:'NCERT Class 11 Biology basics',w:'m'}],
+cuetChem:[{n:'NCERT Class 12 Chemistry all chapters',w:'s'},{n:'Organic Chemistry reactions',w:'s'},{n:'Class 11 Chemistry — Atomic Structure, Periodic Table, Bonding',w:'h'},{n:'Physical Chemistry numericals',w:'h'}],
+cuetPhys:[{n:'NCERT Class 12 Physics all chapters',w:'s'},{n:'Electrostatics + Current Electricity',w:'s'},{n:'Modern Physics — Dual Nature, Nuclei, Semiconductors',w:'h'},{n:'Class 11 Physics — Motion, Thermodynamics',w:'m'}],
+cuetEng:[{n:'Reading Comprehension — factual, literary, discursive passages',w:'s'},{n:'Vocabulary in context — idioms, phrases, word meanings',w:'h'},{n:'Grammar — Error spotting, Sentence correction',w:'h'},{n:'Rearrangement of sentences',w:'m'},{n:'Summary / short answer reading',w:'m'}],
+cuetGT:[{n:'Current Affairs — past 6 months',w:'s'},{n:'Quantitative Reasoning — Class 10 Maths',w:'h'},{n:'General Mental Ability & Logical Reasoning',w:'h'},{n:'India GK — polity, economy, science',w:'m'},{n:'World GK',w:'l'}],
+icarBio:[{n:'All NEET Biology chapters — identical syllabus',w:'s'},{n:'Genetics + Biotechnology (same priority)',w:'s'},{n:'Human Physiology all systems',w:'s'},{n:'Ecology + Environment',w:'h'},{n:'Cell Biology + Biomolecules',w:'m'}],
+icarChem:[{n:'Organic Chemistry — mechanisms, named reactions',w:'s'},{n:'Chemical Bonding + Coordination Compounds',w:'h'},{n:'Physical Chemistry numericals',w:'h'},{n:'Inorganic Chemistry — p-block, d-block',w:'m'}],
+icarPhys:[{n:'Electrostatics + Current Electricity',w:'s'},{n:'Modern Physics',w:'h'},{n:'Optics (Ray + Wave)',w:'h'},{n:'Mechanics (Class 11)',w:'m'}],
+nestBio:[{n:'Genetics — Mendelian + Molecular, Linkage maps, Population genetics',w:'s'},{n:'Cell Biology — Cell cycle regulation, Apoptosis, Signal transduction',w:'s'},{n:'Evolutionary Biology — Phylogenetics, Speciation, Microevolution',w:'s'},{n:'Ecology — Population dynamics, Community interactions, Data analysis',w:'h'},{n:'Physiology — Biochemical pathways, Enzyme kinetics',w:'h'},{n:'Developmental Biology — Embryonic stages, Fate maps, Induction',w:'h'},{n:'Microbiology + Immunology basics',w:'m'},{n:'All NEET Biology topics as foundation',w:'h'}],
+nestChem:[{n:'Organic reaction mechanisms — deep conceptual understanding',w:'s'},{n:'Inorganic Chemistry — periodic trends, MO Theory, complex ions',w:'s'},{n:'Physical Chemistry — Thermodynamics, Kinetics, Electrochemistry numericals',w:'h'},{n:'NCERT Class 11+12 Chemistry fully',w:'h'},{n:'Spectroscopy basics — IR, NMR concepts',w:'m'}],
+nestPhys:[{n:'Electromagnetism — derivations from first principles',w:'s'},{n:'Modern Physics — Quantum mechanics intuition',w:'s'},{n:'Mechanics — Advanced numericals, Rotational dynamics',w:'h'},{n:'Thermodynamics — Carnot cycle, Entropy, Statistical mechanics',w:'h'},{n:'Optics — Wave optics, Diffraction gratings',w:'m'}],
+nestMath:[{n:'Calculus — Differentiation, Integration (all standard techniques)',w:'s'},{n:'Algebra — Polynomials, Matrices, Determinants, Complex Numbers',w:'s'},{n:'Coordinate Geometry — all conics fully',w:'h'},{n:'Trigonometry — Identities, Inverse trig, Applications',w:'h'},{n:'Probability + Statistics',w:'h'},{n:'Vectors + 3D Geometry',w:'m'},{n:'Permutation & Combination',w:'m'}],
+iatBio:[{n:'Genetics — Mendelian + Molecular (inference-based questions)',w:'s'},{n:'Cell Biology — organelle functions, Cell signaling pathways',w:'s'},{n:'Ecology + Evolution — Data interpretation, Hardy-Weinberg',w:'s'},{n:'Human Physiology — systems-level integration',w:'h'},{n:'Plant Biology — Photosynthesis + Transport',w:'h'},{n:'Microbiology + Immunology basics',w:'m'}],
+iatChem:[{n:'Organic Chemistry — mechanism-based reasoning',w:'s'},{n:'Chemical Bonding — MO Theory, edge cases',w:'s'},{n:'Physical Chemistry — Advanced numericals, Equilibrium',w:'h'},{n:'Inorganic — Coordination chemistry',w:'h'},{n:'Analytical Chemistry concepts',w:'m'}],
+iatPhys:[{n:'Electromagnetism — Maxwell\'s equations conceptually',w:'s'},{n:'Classical Mechanics — Conservation laws',w:'s'},{n:'Modern Physics — Wave-particle duality, Uncertainty Principle',w:'h'},{n:'Thermodynamics — All laws + entropy',w:'h'},{n:'Optics — Interference, Diffraction, Polarization',w:'m'}],
+iatMath:[{n:'Calculus — Limits, Differentiation, Integration, DEs',w:'s'},{n:'Algebra — Matrices, Determinants, Complex Numbers',w:'s'},{n:'Coordinate Geometry — All conics',w:'h'},{n:'Trigonometry — Comprehensive',w:'h'},{n:'Probability + Statistics + Combinatorics',w:'h'},{n:'Number Theory basics',w:'m'}],
+physCheck:[{n:'Electrostatics — Coulomb, Gauss, Electric Potential, Capacitors',w:'s'},{n:'Current Electricity — Kirchhoff\'s, Wheatstone, Potentiometer',w:'s'},{n:'Moving Charges + Magnetism — all formulae',w:'s'},{n:'Modern Physics — Photoelectric, de Broglie, Bohr, Nuclei',w:'s'},{n:'Semiconductor Electronics — Diode, Zener, Transistor, Logic Gates',w:'s'},{n:'Ray Optics — Mirror + Lens formula, TIR',w:'h'},{n:'EMI — Faraday, Lenz, Self Inductance, Transformer',w:'h'},{n:'Thermodynamics — All four laws + Carnot efficiency',w:'h'},{n:'Wave Optics — YDSE, Diffraction, Brewster\'s',w:'h'},{n:'Laws of Motion — Newton\'s 3 laws, Friction, Circular motion',w:'h'},{n:'Work-Energy-Power — Conservative forces, Collisions',w:'m'},{n:'Rotational Motion — Torque, MOI, Rolling',w:'m'},{n:'Kinematics — SUVAT, Projectile, Relative velocity',w:'m'},{n:'Gravitation — Kepler\'s, Escape + Orbital velocity',w:'m'},{n:'Alternating Current — RMS, RLC, Resonance',w:'m'},{n:'Oscillations — SHM equations',w:'l'},{n:'Waves — Standing waves, Beats, Doppler',w:'l'}]
+};
+
+/* College and finance data reused from V3 */
+const COLLEGES_INDIA={
+neet:[{rank:'NIRF #1',name:'AIIMS New Delhi',loc:'New Delhi',fee:'~₹6,000 total',cut:'Rank 1–50',type:'Govt Autonomous',val:'⭐ Gold Standard',pros:['Zero effective fees','India\'s best clinical exposure','Direct path to top residencies','Research stipend available'],cons:['Extreme cutoff (top 50 nationally)','Very high pressure','Limited seats (100/yr)','Delhi living costs'],hostel:'Fully residential. AC rooms. Subsidized mess ~₹3,000/month.',link:'https://www.aiims.edu'},{rank:'NIRF #2',name:'JIPMER Puducherry',loc:'Puducherry',fee:'~₹30,000 total',cut:'Top 200',type:'Central Govt',val:'⭐ Outstanding Value',pros:['Near-free residential education','Beautiful coastal campus','Excellent patient load','High PG pass rate'],cons:['Tamil Nadu heat','Limited city amenities','Competitive'],hostel:'Mandatory residential. Single + double rooms. Mess ~₹1,500–2,000/month.',link:'https://jipmer.edu.in'},{rank:'Top Charitable',name:'CMC Vellore',loc:'Vellore, Tamil Nadu',fee:'₹3–5 Lakh total',cut:'Top 500',type:'Private Charitable',val:'⭐ Worth Every Rupee',pros:['Best private medical education','Exceptional clinical diversity','Strong research culture'],cons:['Small city','Conservative culture','Christian atmosphere'],hostel:'Fully residential. Gender-separate. Excellent mess. ~₹5,000–6,000/month.',link:'https://www.cmch-vellore.edu'},{rank:'Central Govt Delhi',name:'MAMC + VMMC (Safdarjung)',loc:'New Delhi',fee:'~₹80,000–1 Lakh total',cut:'Rank 100–500',type:'Govt',val:'Best Value Delhi',pros:['Delhi networking','Massive hospital exposure','AIIMS ecosystem nearby'],cons:['State quota competition','Older infrastructure','Metro living costs'],hostel:'MAMC: on campus ~₹1,500–3,000/month. Waitlist possible.',link:'https://mamc.ac.in'},{rank:'Top Private',name:'St. John\'s Medical College',loc:'Bengaluru',fee:'~₹8–10 Lakh total',cut:'600+ marks',type:'Private Charitable',val:'⭐ Budget Private Pick',pros:['Bengaluru ecosystem','Rare affordable private MBBS','Good clinical training'],cons:['Higher fees than govt','Limited PG seats'],hostel:'On-campus. Mess included. ~₹4,000–5,000/month.',link:'https://stjohns.in'},{rank:'Top Private',name:'Kasturba Medical College (Manipal)',loc:'Manipal, Karnataka',fee:'₹45–55 Lakh total',cut:'580+ marks',type:'Private',val:'International Exposure',pros:['Global recognition','Top research infrastructure','Excellent PG performance'],cons:['Very expensive','Insular university town','Needs financial backup'],hostel:'Excellent hostels. AC rooms. ~₹8,000–12,000/month.',link:'https://manipal.edu/kmc'},{rank:'Central Uni',name:'IMS-BHU Varanasi',loc:'Varanasi, UP',fee:'~₹30,000 total',cut:'Top 1000',type:'Central Uni Medical',val:'⭐ Underrated Gem',pros:['World Heritage City campus','Massive patient load','Central govt fees'],cons:['Slower city pace','Brutal summers'],hostel:'Some of India\'s best campus hostels. Subsidized mess ~₹2,000–3,000/month.',link:'https://bhu.ac.in/ims'},{rank:'Top Govt State',name:'KGMU Lucknow',loc:'Lucknow, UP',fee:'~₹50,000 total',cut:'Top 1500',type:'Govt State',val:'North India Value',pros:['100+ year legacy','5000-bed hospital','Lucknow\'s cultural richness'],cons:['State quota heavy','Older infrastructure'],hostel:'Campus hostels. Subsidized mess. ~₹1,500–2,500/month.',link:'https://kgmu.org'},{rank:'Top TN Govt',name:'Madras Medical College',loc:'Chennai, Tamil Nadu',fee:'~₹15,000/year',cut:'TN state rank',type:'Govt State',val:'Oldest + Best TN',pros:['India\'s oldest (1835)','Iconic campus','2500-bed hospital'],cons:['Tamil Nadu language env','Very competitive state quota'],hostel:'Historical hostels inside MMC. ~₹1,000–2,000/month.',link:'https://mmc.tn.gov.in'},{rank:'Top South Private',name:'Amrita School of Medicine',loc:'Coimbatore, Tamil Nadu',fee:'₹55–70 Lakh total',cut:'600+ marks',type:'Private Deemed',val:'Research + Quality',pros:['NAAC A++ rated','Strong research','International exchange'],cons:['Very expensive','Remote campus','Strict culture'],hostel:'Purpose-built AC hostels. ~₹8,000–10,000/month.',link:'https://www.amrita.edu/school-of-medicine'}],
+cuet:[{rank:'NIRF Top',name:'Delhi University — Miranda House, LSR, St. Stephen\'s',loc:'Delhi',fee:'₹15,000–30,000/year',cut:'High CUET',type:'Central Uni Colleges',val:'⭐ Iconic + Affordable',pros:['India\'s most prestigious undergrad brand','Miranda House = India\'s #1 Women\'s College','Extraordinary alumni','Near-free education'],cons:['Extreme competition','Delhi cost of living','Limited hostel seats'],hostel:'Limited hostel (priority outstation students). Lottery-based. ~₹3,000–5,000/month.',link:'https://du.ac.in'},{rank:'Research Giant',name:'JNU (School of Life Sciences)',loc:'New Delhi',fee:'~₹5,000/year',cut:'High CUET + competitive',type:'Central Uni',val:'⭐ Most Economical',pros:['World-class Life Sciences','Essentially free','Best research culture','Subsidized hostel (nearly free)'],cons:['Competitive admission','Political campus','Limited industry tie-ups'],hostel:'Fully residential. Gender-separate. Subsidized mess. ~₹500–1,500/month all-in.',link:'https://www.jnu.ac.in'},{rank:'Central Heritage',name:'Banaras Hindu University (BHU)',loc:'Varanasi, UP',fee:'~₹10,000–20,000/year',cut:'Good CUET',type:'Central Uni',val:'⭐ Best Value + Campus',pros:['Largest + most beautiful campus','Excellent science depts','Rich cultural tradition'],cons:['Slower city pace','Distance from metros'],hostel:'India\'s best government residential experience. ~₹1,500–2,500/month.',link:'https://www.bhu.ac.in'},{rank:'Best Research South',name:'University of Hyderabad',loc:'Hyderabad, Telangana',fee:'~₹15,000–25,000/year',cut:'CUET + entrance',type:'Central Uni',val:'Research Excellent',pros:['Exceptional Life Sciences','Beautiful campus with deer!','Strong PhD pathway','Hyderabad pharma hub'],cons:['Further from North India','Entrance test needed'],hostel:'Beautiful residential campus. Deer roam! ~₹2,500–3,500/month.',link:'https://uohyd.ac.in'},{rank:'Best IISc',name:'IISc Bengaluru — BSc Research',loc:'Bengaluru',fee:'~₹25,000/year + ₹12K/month stipend!',cut:'Very high CUET/JEE',type:'Central Deemed',val:'India\'s #1 Research',pros:['QS World Top 200','₹12,000/month stipend','World-class labs','Harvard/Stanford PhD gateway'],cons:['Very difficult to get in','Pure research only','Only 120 seats'],hostel:'Self-contained campus. Subsidized mess. ~₹4,000–6,000/month.',link:'https://iisc.ac.in'}],
+icar:[{rank:'NIRF #1 Agri',name:'ICAR-IARI New Delhi',loc:'New Delhi',fee:'~₹30,000/year',cut:'Top 100 ICAR rank',type:'Central Govt Research',val:'⭐ The IIT of Agriculture',pros:['India\'s premier agri institute','Green revolution legacy','Research stipend','Delhi networking'],cons:['Limited UG seats','Competitive ICAR rank','Delhi costs'],hostel:'On-campus residential. Subsidized mess. ~₹2,500–3,500/month.',link:'https://iari.res.in'},{rank:'NIRF #2 Agri',name:'NDRI Karnal',loc:'Karnal, Haryana',fee:'~₹25,000/year',cut:'Good ICAR rank',type:'Central Govt',val:'Best Dairy + Food Science',pros:['NIRF #2 two consecutive years','World-class dairy programs','FMCG placements'],cons:['Niche focus','Small city'],hostel:'Fully residential. ~₹2,000–3,000/month.',link:'https://ndri.res.in'},{rank:'Heritage Pioneer',name:'GB Pant University (Pantnagar)',loc:'Pantnagar, Uttarakhand',fee:'~₹20,000–35,000/year',cut:'State + ICAR rank',type:'Govt State',val:'⭐ Heritage + Value',pros:['India\'s first agricultural university (1960)','Green revolution birthplace','Beautiful Himalayan foothills'],cons:['Remote campus','Internet challenges'],hostel:'Fully residential university township. Subsidized mess ~₹3,000/month. Monthly ~₹2,500–3,500.',link:'https://www.gbpuat.ac.in'},{rank:'South India Best',name:'TNAU Coimbatore',loc:'Coimbatore, Tamil Nadu',fee:'₹40,000–60,000/year',cut:'TN AUCET',type:'Govt State',val:'Best TN Agri',pros:['NAAC A grade','Strong horticulture + biotech','Coimbatore = pleasant climate'],cons:['Tamil Nadu language env','Higher fee'],hostel:'Well-maintained gender-separate hostels. ~₹3,000–4,000/month.',link:'https://www.tnau.ac.in'},{rank:'Karnataka Agri',name:'UAS Bangalore',loc:'Bengaluru',fee:'₹30,000–50,000/year',cut:'KCET',type:'Govt State',val:'Placement + Research',pros:['Bengaluru biotech access','NAAC A grade','Good placements'],cons:['Urban — less field exposure','KCET competition'],hostel:'On-campus hostel. Bengaluru city nearby. ~₹4,000–5,000/month.',link:'https://uasbangalore.edu.in'}],
+nest:[{rank:'DAE #1',name:'NISER Bhubaneswar',loc:'Bhubaneswar, Odisha',fee:'~₹20,000/year + ₹80,000 scholarship!',cut:'Top NEST rank',type:'Dept of Atomic Energy',val:'⭐ Extraordinary Value',pros:['DISHA scholarship pays you ₹80K/year','BARC direct recruitment at CGPA 7.5+','Harvard/Stanford PhD for graduates','Fully residential, safe'],cons:['Bhubaneswar is warm + humid','High academic pressure','Research-only path'],hostel:'Brand new AC hostels. 24/7 security. Subsidized mess. ~₹3,000–4,000/month.',link:'https://www.niser.ac.in'},{rank:'DAE #2',name:'UM-DAE CEBS Mumbai',loc:'Mumbai',fee:'~₹25,000/year',cut:'Top 200 NEST',type:'Dept of Atomic Energy',val:'⭐ Mumbai Research Hub',pros:['Mumbai = TIFR, BARC, pharma internships','DAE backing','Access to India\'s commercial capital'],cons:['Mumbai living costs high','Limited standalone campus'],hostel:'University of Mumbai campus hostels. Some use PG near Santacruz (~₹7,000–10,000/month).',link:'https://www.cebs.res.in'},{rank:'IAT #1',name:'IISER Pune',loc:'Pune, Maharashtra',fee:'~₹80,000–90,000/year',cut:'Top 300 IAT',type:'MoE Autonomous',val:'India\'s Top IISER',pros:['Oldest + most reputed IISER','Near NCL, IUCAA for collaborations','Best for chemistry + biology research','Pune = perfect student city'],cons:['Competitive cutoff','5-year commitment','Not clinical'],hostel:'Purpose-built AC hostels. Modern mess + cafeteria. ~₹6,000–8,000/month.',link:'https://www.iiserpune.ac.in'},{rank:'IAT #2',name:'IISER Kolkata',loc:'Mohanpur, West Bengal',fee:'~₹80,000/year',cut:'Top 400 IAT',type:'MoE Autonomous',val:'Theoretical Sciences',pros:['Renowned for theoretical sciences','Beautiful green campus','Strong physics + chemistry'],cons:['Remote from Kolkata city','Fewer life sciences labs'],hostel:'Excellent residential campus. ~₹5,000–7,000/month.',link:'https://www.iiserkol.ac.in'},{rank:'IAT #3',name:'IISER Mohali',loc:'SAS Nagar, Punjab',fee:'~₹80,000/year',cut:'Top 500 IAT',type:'MoE Autonomous',val:'Balanced Sciences',pros:['Balanced across all disciplines','Chandigarh proximity','Great infrastructure'],cons:['Punjab summers are very hot'],hostel:'Modern purpose-built hostels. ~₹5,500–7,500/month.',link:'https://www.iisermohali.ac.in'}]
+};
+
+const COLLEGES_ABROAD=[{rank:'QS Bio #1',name:'Harvard University',loc:'Cambridge, USA',fee:'~$60,000/year (need-blind for all)',cut:'SAT 1550+, excellent grades',type:'Private Research',val:'Need-blind + Full Aid',exams:'SAT/ACT, TOEFL/IELTS, Strong essays, Extracurriculars',pros:['#1 biology research globally','Need-blind admission — full aid possible','Extraordinary alumni + connections','Access to Harvard Medical School ecosystem'],cons:['~3% acceptance rate','Cold winters','Intense pressure','F-1 visa process'],hostel:'100% guaranteed housing. Dining halls. Full aid covers housing for eligible students.',link:'https://www.harvard.edu'},{rank:'QS #3',name:'MIT',loc:'Cambridge, USA',fee:'~$59,000/year + need-based aid',cut:'SAT 1570+, strong science/math',type:'Private Research',val:'Need-blind + Top Science',exams:'SAT/ACT, TOEFL/IELTS, Application essays',pros:['World #1 for sciences','Research access from Year 1','Strong Indian student community','Need-blind for international'],cons:['Intense rigor','Competitive atmosphere','Interdisciplinary (less pure bio)'],hostel:'Required first year. Financial aid covers housing.',link:'https://www.mit.edu'},{rank:'QS #4 Life Sciences',name:'University of Oxford',loc:'Oxford, UK',fee:'~£28,000/year international',cut:'3 A-levels AAA+, UCAS, UCAT for Medicine',type:'Public Research',val:'800-Year Legacy',exams:'UCAS, IELTS 7.5+, Personal Statement, Interview',pros:['800-year scientific legacy','Tutorial system = personalized learning','3-year BSc = efficient + cheaper','Post-study work visa'],cons:['₹30 Lakh/year still expensive','UK weather','Very competitive'],hostel:'All first-years in college accommodation. Each college has own accommodation. ~£600–900/month (subsidized).',link:'https://www.ox.ac.uk'},{rank:'QS #5',name:'University of Cambridge',loc:'Cambridge, UK',fee:'~£28,000/year',cut:'3 A-levels A*AA, UCAS',type:'Public Research',val:'Natural Sciences Degree',exams:'UCAS, IELTS 7.5+, NST interview',pros:['Natural Sciences = perfect for bio lovers','College system = built-in community','Nobel laureate alumni per square foot'],cons:['Very cold city','Intense academic expectations','Interview can be daunting'],hostel:'Guaranteed in your college for all years. ~£600–950 including meals in hall.',link:'https://www.cam.ac.uk'},{rank:'QS Top 10 Asia',name:'National University of Singapore (NUS)',loc:'Singapore',fee:'~SGD $30,000/year (~₹18 Lakh)',cut:'SAT or A-levels, IELTS 6.5',type:'Public Research',val:'⭐ Asia\'s Best + Affordable',exams:'NUS online application, SAT/A-levels, IELTS',pros:['Asia\'s #1 university','50% cheaper than UK/US','Close to India (family visits easy)','Singapore = safe + biotech hub','Scholarship available (with bond)'],cons:['Tuition bond if scholarship','Humid tropical climate','Small country'],hostel:'UTown residences. ~SGD 500–800/month (~₹30,000–48,000).',link:'https://www.nus.edu.sg'},{rank:'Best Germany',name:'LMU Munich',loc:'Munich, Germany',fee:'~€150–200/semester (near FREE) + ~€900/month living',cut:'85%+ 12th, IELTS/TestDaF, Motivation letter',type:'Public Govt-funded',val:'⭐ Most Economical Abroad',exams:'Uni-Assist, German/English proof, 12th transcripts',pros:['Near-zero tuition!','Munich = Roche, Novartis nearby','DAAD scholarship opportunity','High quality of life'],cons:['German for daily life','Munich is expensive city (~€900+/month)'],hostel:'Student Werk Munich subsidized housing €300–450/month. Apply early — waitlist!',link:'https://www.lmu.de/en'},{rank:'Best UK Budget',name:'University of Edinburgh',loc:'Edinburgh, Scotland',fee:'~£25,000/year',cut:'UCAS, IELTS 6.5, Good 12th marks (80%+)',type:'Public Russell Group',val:'⭐ Most Affordable UK Top 10',exams:'UCAS, IELTS 6.5+, Personal Statement',pros:['World Top 20 in Life Sciences','4-year Scottish degree (broad)','World\'s most beautiful student city','Cheaper than Oxbridge','Strong Biomedical Sciences'],cons:['Rainy weather!','4-year degree','Less global name than Oxbridge'],hostel:'Pollock Halls — guaranteed Year 1. Modern, all-inclusive. ~£700–950/month.',link:'https://www.ed.ac.uk'},{rank:'Canada #1',name:'University of Toronto',loc:'Toronto, Canada',fee:'~CAD $55,000/year',cut:'85%+ grades, IELTS 7.0+',type:'Public Research',val:'Canada PR Pathway',exams:'OUAC application, IELTS/TOEFL, academic records',pros:['QS Top 25 globally','Canada = friendly immigration (PR pathway)','3-year Post-Grad Work Permit','Diverse + multicultural Toronto'],cons:['Very expensive','Brutal winters','Competitive acceptance'],hostel:'First year residence guaranteed. ~CAD 1,500–2,000/month with meal plan.',link:'https://www.utoronto.ca'},{rank:'Australia #1',name:'University of Melbourne',loc:'Melbourne, Australia',fee:'~AUD $45,000/year',cut:'85%+ 12th, IELTS 6.5',type:'Public Research',val:'Australia\'s #1 + Lifestyle',exams:'University direct application, IELTS/TOEFL, transcripts',pros:['Australia\'s #1 university','Most liveable city globally','2-year post-study work right','Strong biomedical research','Large Indian community'],cons:['Expensive tuition + living','Far from India','Visa needs proof of funds'],hostel:'On-campus residential colleges. ~AUD 1,200–1,800/month.',link:'https://www.unimelb.edu.au'},{rank:'Free Nordic',name:'Uppsala University',loc:'Uppsala, Sweden',fee:'Free for scholarship holders (SEK ~145,000/year otherwise)',cut:'IELTS 6.5+, 12th marks, Motivation letter',type:'Public Govt-funded',val:'Free for Scholarship Holders',exams:'University Admissions Sweden portal, IELTS, transcripts',pros:['Sweden = research powerhouse','Excellent Life Sciences','Very safe country','SISGP Scholarship for Indians','Close to Stockholm'],cons:['Non-scholarship students pay ~₹12L/year','Nordic winters'],hostel:'Uppsala Student Nation housing ~SEK 2,000–3,500/month (~₹16,000–28,000). Very affordable.',link:'https://www.uu.se/en'}];
+
+const CONTRAST={india:{title:'🇮🇳 India',points:['Near-zero fees at AIIMS, JNU, NISER, ICAR (₹5K–30K/year)','NISER DISHA scholarship pays you ₹80K/year','Familiar culture, language, food — lower adjustment cost','MBBS pathway is India-exclusive + globally respected','IISERs produce internationally competitive researchers at negligible cost','Family support accessible geographically','Medical PG (NEET-PG) keeps journey within India','Total 5.5-year MBBS at govt college: ₹1–3 Lakh only']},abroad:{title:'🌍 Abroad',points:['Research infrastructure often superior to India','Degree from Harvard/Oxford/NUS = global passport','Germany/Sweden: effectively FREE with government scholarship','Post-study work visas (UK 2yr, Canada 3yr, Australia 2yr)','PhD abroad: stipend $25,000–50,000/year + tuition waived','Diversity of thought accelerates personal growth','Global pharma + science policy careers open up','Total UK (3 years): ₹60–90 Lakh | Germany (scholarship): ₹10–20 Lakh']}};
+
+const LOANS=[{name:'PM Vidyalakshmi Scheme',bank:'Government of India — Nov 2024',rate:'3% interest subvention for income ≤ ₹8 Lakh',max:'No upper limit. ₹10 Lakh with full interest subsidy.',col:'Collateral-FREE + Guarantor-FREE',pros:'Covers all NIRF-ranked QHEIs — AIIMS, IISERs, ICAR institutes. 75% credit guarantee by Govt. ₹3,600 crore outlay till 2030. Fresh scheme — very favorable terms.',link:'https://www.vidyalakshmi.co.in'},{name:'SBI Student Loan / Scholar Loan',bank:'State Bank of India',rate:'8.65–10.85% (0.5% concession for girl students)',max:'₹7.5 Lakh without collateral. SBI Scholar for AIIMS/IISER: 7.25–8.15%.',col:'Up to ₹7.5 Lakh: parents as co-borrower only. Above: tangible asset.',pros:'SBI Scholar Loan for AIIMS, IIT, NISER, IISER at concessional 7.25%. Accommodation costs included. Most trusted PSU bank.',link:'https://sbi.co.in'},{name:'Vidya Lakshmi Portal (Multi-bank)',bank:'Ministry of Finance + Ministry of Education (NSDL)',rate:'7.5–10.5% — compare 86 schemes across 45 banks simultaneously',max:'Up to ₹20 Lakh collateral-free for QHEI students. Higher with collateral.',col:'Collateral-free up to ₹7.5 Lakh. Property/FD/LIC above.',pros:'Single application → apply to 3 banks simultaneously. Repayment up to 15 years. Moratorium = course period + 1 year.',link:'https://www.vidyalakshmi.co.in'},{name:'HDFC Credila Education Loan',bank:'HDFC Credila (Private NBFC)',rate:'11–14% (higher than PSU but fastest approval)',max:'Up to ₹75 Lakh India, up to ₹1.5 Crore for abroad.',col:'Co-borrower + property for amounts > ₹20 Lakh.',pros:'Fastest approval (3–5 working days). Pre-visa sanction letter available — crucial for abroad visa applications. No processing fee.',link:'https://www.hdfccredila.com'},{name:'Avanse Financial Services',bank:'Avanse (Education-only NBFC)',rate:'11.5–14%',max:'Up to ₹1 Crore.',col:'Flexible collateral norms.',pros:'Specializes exclusively in education loans. 100% financing — no margin requirement. Pre-admission loan possible.',link:'https://www.avanse.com'}];
+
+const SCHOLARSHIPS=[{name:'Fulbright-Nehru Fellowship',org:'USIEF — US + India Governments',cover:'Full tuition + living allowance + travel + health insurance. Up to $40,000/year.',elig:'Indian citizen, 55%+ marks, leadership demonstrated. For Masters/Doctoral in USA.',link:'https://www.usief.org.in'},{name:'Chevening Scholarship',org:'UK Foreign Commonwealth Office',cover:'Full tuition + £1,300/month living + flights + visa. 1-year Masters in UK.',elig:'2+ years work experience, leadership potential, Indian citizen.',link:'https://www.chevening.org'},{name:'DAAD Scholarship (Germany)',org:'German Academic Exchange Service',cover:'Full tuition (German public unis are free) + €850–1,000/month stipend + travel + health insurance.',elig:'Excellent marks, motivation letter, IELTS/German proof. Biology/Life Sciences encouraged.',link:'https://www.daad.in'},{name:'Inlaks Shivdasani Foundation',org:'Inlaks Foundation — India',cover:'Up to USD $100,000 for tuition + expenses. USA, UK, Europe.',elig:'Sciences: minimum 70% marks (7.2 CGPA). Under 30 years old.',link:'https://www.inlaksfoundation.org'},{name:'NISER DISHA Scholarship',org:'Dept of Atomic Energy — NISER',cover:'₹80,000/year — covers ALL fees and then some. Automatic for admitted students.',elig:'Qualify NEST + get NISER admission. No separate application.',link:'https://www.niser.ac.in/disha'},{name:'INSPIRE Scholarship (DST)',org:'Dept of Science & Technology — Govt of India',cover:'₹60,000/year (₹5,000/month) for BSc/BS in natural sciences.',elig:'Top 1% in 12th board exam AND enrolled in Natural Sciences.',link:'https://online-inspire.gov.in'},{name:'JN Tata Endowment',org:'JN Tata Endowment Trust',cover:'Loan scholarship ₹5–10 Lakh for postgraduate studies abroad. Interest-free repayable.',elig:'Indian citizen, good academic record, admitted to reputed institution abroad.',link:'https://www.jntataendowment.org'},{name:'Commonwealth Scholarship',org:'Commonwealth Scholarship Commission — UK',cover:'Full tuition + monthly stipend + travel + settling-in allowance.',elig:'Indian citizen, 55%+ UG degree, studying in UK or Commonwealth country.',link:'https://cscuk.fcdo.gov.uk'},{name:'Singapore Govt Scholarship (SISGP)',org:'Singapore MoE',cover:'Full tuition at NUS/NTU + SGD 6,000–8,500/year stipend + airfare + housing.',elig:'Excellent academic record, IELTS 6.5+, leadership.',link:'https://www.moe.gov.sg/scholarships'},{name:'Lady Meherbai D Tata Trust (Women only)',org:'Tata Trusts',cover:'Financial support for postgraduate studies in USA, UK, Europe for Indian women.',elig:'Indian women graduates. Focus on women + children welfare areas.',link:'https://www.dorabjitatatrust.org'}];
+
+const AGENCIES=[{name:'USIEF — US-India Educational Foundation',type:'Govt Bilateral Agency',desc:'Administers Fulbright-Nehru programs. Pre-departure orientations, alumni networks, counseling for US universities. Best resource for biology students targeting USA for Masters/PhD.',link:'https://www.usief.org.in'},{name:'British Council India',type:'UK Govt Cultural Agency',desc:'Gateway to UK study — Chevening scholarships, IELTS prep, UK university counseling, GREAT scholarships. Offices in all major Indian cities. Free webinars on UK universities regularly.',link:'https://www.britishcouncil.in'},{name:'DAAD India',type:'Germany Govt Agency',desc:'#1 resource for studying in Germany. DAAD scholarships, TestDaF courses, education fairs. Germany = near-free tuition — DAAD makes it accessible for Indian students.',link:'https://www.daad.in'},{name:'Education USA (US Embassy India)',type:'US Govt EducationUSA Program',desc:'Official US government resource. Free advising centers in Delhi, Mumbai, Chennai, Kolkata, Hyderabad. Application guidance, scholarship info, pre-departure orientations.',link:'https://educationusa.state.gov'},{name:'IDP Education India',type:'Private (IELTS partner)',desc:'Largest study abroad consultancy. IELTS test centre, university applications for UK/Australia/Canada/USA, visa guidance, scholarship shortlisting. Offices in 30+ Indian cities.',link:'https://www.idp.com/india'},{name:'Yocket',type:'Private Ed-Tech Platform',desc:'India\'s largest study-abroad platform (10 Lakh+ students). University shortlisting AI, profile evaluation, scholarship matching, community forums. Especially useful for US/UK/Canada/Australia.',link:'https://yocket.com'},{name:'Leverage Edu',type:'Private EdTech Consultancy',desc:'AI-powered study abroad platform. Admissions counseling, SOP/LOR editing, scholarship guidance, visa applications. Strong in biology + biotech program guidance for UK, Germany, USA.',link:'https://leverageedu.com'},{name:'Campus France India',type:'France Govt Agency',desc:'Study in France — Paris is home to the Pasteur Institute! Some scholarships for Indian students. Many programs available in English at Masters level.',link:'https://www.india.campusfrance.org'},{name:'Australian Trade and Investment (Austrade)',type:'Australian Govt',desc:'Study Australia program. Australia Awards Scholarships, university counseling, student visa guidance. Excellent biology + agriculture programs. 2-year post-study work visa.',link:'https://www.studyaustralia.gov.au'}];
+
+const COURSES=[{name:'MBBS — Bachelor of Medicine & Surgery',dur:'5.5 years',desc:'The core medical degree. Human anatomy, physiology, pathology, pharmacology, clinical practice. Follow with MD/MS via NEET-PG.',tags:['NEET required','Clinical','Most Competitive'],hot:true},{name:'BS-MS Dual Degree (IISER / IISc)',dur:'5 years',desc:'Integrated Bachelor\'s + Master\'s in natural sciences. Research-focused. Leads to PhD at NCBS/TIFR/IISc or globally. Stipend ₹31K–54K/month.',tags:['IAT/NEST required','Research','Global PhD pathway'],hot:true},{name:'BSc Biology / Biological Sciences',dur:'3 years',desc:'Foundation degree. Cell biology, genetics, ecology, physiology. Multiple follow-up paths: MSc, PhD, BEd, MBA Biotech, medical coding.',tags:['CUET','Affordable','Broad Scope'],hot:false},{name:'BSc Biotechnology',dur:'3 years',desc:'Molecular biology + engineering. Genetic engineering, bioinformatics, immunology, bioreactors. Excellent pharma + biotech industry placement.',tags:['CUET/ICAR','Pharma Jobs','Growing Field'],hot:true},{name:'BSc Agriculture (Hons)',dur:'4 years',desc:'Crop science, soil science, agri economics, plant pathology, animal husbandry. Gateway to agri research, agribusiness, food security careers.',tags:['ICAR AIEEA','Govt Jobs','Food Security'],hot:false},{name:'Integrated MSc Life Sciences (JNU/BHU/HCU)',dur:'5 years',desc:'Direct 5-year route from 12th to MSc. Near-free at central universities. Best ROI for science career in India.',tags:['CUET','Very Affordable','Research Track'],hot:true},{name:'BSc Microbiology',dur:'3 years',desc:'Microorganisms in health, food, environment. Growing demand post-COVID. Careers in clinical labs, food QC, vaccine development, public health.',tags:['CUET','Lab Careers','High Demand'],hot:false},{name:'PhD / Research (Post BSc/MSc)',dur:'4–6 years',desc:'For IISER/NISER graduates — direct PhD at NCBS, TIFR, IISc or abroad. India stipend ₹31K–54K/month. Abroad: tuition waived + $25–35K/year living.',tags:['Post IISER/NISER','Highest Prestige','International'],hot:true},{name:'MSc Bioinformatics / Computational Biology',dur:'2 years (PG)',desc:'Biology + Computer Science. Genomics, proteomics, machine learning for drug discovery. Extremely high demand in pharma tech.',tags:['Post-BSc','High Salary','Tech + Bio Fusion'],hot:true},{name:'BAMS — Ayurvedic Medicine & Surgery',dur:'5.5 years',desc:'Growing government support + integration with modern medicine. NEET required. Career in private practice, research, wellness industry.',tags:['NEET required','Ayurveda','Growing Sector'],hot:false}];
+
+/* ─── STATE ─── */
+const NEET_DATE=new Date('2025-05-04');
+let state={logs:[],topicsDone:{},chTopicsDone:{},mood:null};
+function loadS(){try{const s=localStorage.getItem('hs_v4');if(s)state=JSON.parse(s);}catch(e){}}
+function saveS(){localStorage.setItem('hs_v4',JSON.stringify(state));}
+
+const mantras=[
+  {t:'"She believed she could, so she did."',a:'— R.S. Grey'},
+  {t:'"Biology is your superpower. Physics is just one more challenge you\'ll conquer."',a:'— Your study companion 🌸'},
+  {t:'"A river cuts through rock not by force but by persistence."',a:'— Jim Watkins'},
+  {t:'"You are braver than you believe, stronger than you seem, and more loved than you know."',a:'— A.A. Milne'},
+  {t:'"Hard days are the best because that\'s when champions are made."',a:'— Gabby Douglas'},
+  {t:'"Every expert was once a beginner. Every topper was once scared."',a:'— Robin Sharma'},
+  {t:'"The pain of studying is temporary. The pride of your success is permanent."',a:'— Unknown 🌿'},
+  {t:'"She is clothed with strength and dignity, and she laughs without fear of the future."',a:'— Proverbs 31:25'},
+  {t:'"One chapter at a time. One day at a time. That is truly all it takes."',a:'— Your study companion ✦'},
+  {t:'"Rest if you must, but don\'t you quit."',a:'— Edgar A. Guest'},
+];
+let lastM=-1;
+
+/* ─── SPLASH + INIT ─── */
+function enterApp(){
+  playFairySound();
+  document.getElementById('splash').classList.add('out');
+  setTimeout(()=>{
+    document.getElementById('splash').style.display='none';
+    document.getElementById('app').style.display='block';
+    init();
+  },900);
+}
+
+function init(){
+  loadS();updateDate();updateStats();renderLogs();renderHeatmap();renderProgress();
+  renderAllExams();renderPhysics();renderChapters();renderColleges();renderFinance();
+  newMantra(true);setupFI();restoreMood();
+}
+
+function updateDate(){
+  document.getElementById('today-date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).toUpperCase();
+  const diff=Math.ceil((NEET_DATE-new Date())/864e5);
+  document.getElementById('dl').textContent=diff>0?diff:'✓';
+}
+
+/* ─── MOOD ─── */
+function setMood(btn){document.querySelectorAll('.mb').forEach(b=>b.classList.remove('a'));btn.classList.add('a');state.mood=btn.dataset.mood;saveS();}
+function restoreMood(){if(state.mood){const b=document.querySelector(`[data-mood="${state.mood}"]`);if(b)b.classList.add('a');}}
+
+/* ─── PAGES ─── */
+function showPg(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('a'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('a'));
+  document.getElementById('pg-'+id).classList.add('a');
+  el.classList.add('a');
+  setTimeout(setupFI,50);
+}
+
+/* ─── PANEL SWITCHER ─── */
+function sw(btn,panelId){
+  btn.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('a'));
+  btn.classList.add('a');
+  btn.closest('.page').querySelectorAll('.panel').forEach(p=>p.classList.remove('a'));
+  document.getElementById(panelId).classList.add('a');
+}
+
+/* ─── TOPIC LISTS ─── */
+const wLab={s:'⭐ Must Do',h:'High',m:'Medium',l:'Lower'};
+const wCls={s:'w-s',h:'w-h',m:'w-m',l:'w-l'};
+function renderList(cid,arr){
+  const c=document.getElementById(cid);if(!c)return;
+  c.innerHTML=arr.map((item,i)=>{
+    const key=cid+'_'+i,done=state.topicsDone[key];
+    return`<div class="pr${done?' done':''}" onclick="toggleTopic('${key}',this)">
+      <div class="prn">${item.n}</div>
+      <span class="prw ${wCls[item.w]}">${wLab[item.w]}</span>
+      <span class="prck">${done?'✅':'○'}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderAllExams(){
+  renderList('neet-bot',D.neetBot);renderList('neet-zoo',D.neetZoo);
+  renderList('neet-chem',D.neetChem);renderList('neet-phys',D.neetPhys);
+  renderList('cuet-bio',D.cuetBio);renderList('cuet-chem',D.cuetChem);
+  renderList('cuet-phys',D.cuetPhys);renderList('cuet-eng',D.cuetEng);renderList('cuet-gt',D.cuetGT);
+  renderList('icar-bio',D.icarBio);renderList('icar-chem',D.icarChem);renderList('icar-phys',D.icarPhys);
+  renderList('nest-bio',D.nestBio);renderList('nest-chem',D.nestChem);renderList('nest-phys',D.nestPhys);renderList('nest-math',D.nestMath);
+  renderList('iat-bio',D.iatBio);renderList('iat-chem',D.iatChem);renderList('iat-phys',D.iatPhys);renderList('iat-math',D.iatMath);
+}
+function renderPhysics(){renderList('phy-check',D.physCheck);}
+
+function toggleTopic(key,row){
+  state.topicsDone[key]=!state.topicsDone[key];
+  row.classList.toggle('done',state.topicsDone[key]);
+  row.querySelector('.prck').textContent=state.topicsDone[key]?'✅':'○';
+  saveS();updateStats();
+  if(state.topicsDone[key])showToast('Marked complete 🌸');
+}
+
+/* ─── CHAPTER TOPICS ─── */
+function renderChapters(){
+  renderChapterPanel('iq-bio',CHAPTERS.bio,'bio');
+  renderChapterPanel('iq-chem',CHAPTERS.chem,'chem');
+  renderChapterPanel('iq-phys',CHAPTERS.phys,'phys');
+  renderChapterPanel('iq-math',CHAPTERS.math,'math');
+}
+
+const examColors={NEET:'pill-neet',CUET:'pill-cuet',ICAR:'pill-icar',NEST:'pill-nest',IAT:'pill-iat'};
+
+function renderChapterPanel(containerId,chapters,prefix){
+  const c=document.getElementById(containerId);if(!c)return;
+  c.innerHTML=chapters.map((ch,ci)=>{
+    const cardKey=`${containerId}_ch${ci}`;
+    const examPills=ch.exams.map(e=>`<span class="ch-pill ${examColors[e]||''}">${e}</span>`).join('');
+    const topicsHtml=Object.entries(ch.topics).map(([exam,topics])=>`
+      <div class="ch-exam-label">${exam}</div>
+      ${topics.map((t,ti)=>{
+        const tkey=`${cardKey}_${exam}_${ti}`;
+        const done=state.chTopicsDone[tkey];
+        return`<div class="ch-topic-row${done?' tdone':''}" id="${tkey}-row">
+          <span class="ch-tick" onclick="toggleChTopic('${tkey}',this)">${done?'✅':'○'}</span>
+          <span class="ch-topic-text">${t}</span>
+          <span class="ch-priority p-star">key</span>
+        </div>`;
+      }).join('')}
+    `).join('');
+    const wc=ch.w==='⭐ Must Do'?'w-s':ch.w==='High'?'w-h':'w-m';
+    return`<div class="ch-card">
+      <div class="ch-header" onclick="toggleChapter('${cardKey}-body','${cardKey}-toggle')">
+        <div class="ch-header-left">
+          <span class="ch-num">${ch.num}</span>
+          <div><div class="ch-name">${ch.name}</div><div class="ch-pills">${examPills}</div></div>
+        </div>
+        <span class="prw ${wc}" style="flex-shrink:0">${ch.w}</span>
+        <span class="ch-toggle" id="${cardKey}-toggle">›</span>
+      </div>
+      <div class="ch-body" id="${cardKey}-body">
+        ${topicsHtml}
+        ${ch.memo?`<div class="ch-memo">📌 ${ch.memo}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleChapter(bodyId,toggleId){
+  const body=document.getElementById(bodyId),tog=document.getElementById(toggleId);
+  if(!body)return;
+  const open=body.classList.toggle('open');
+  tog.classList.toggle('open',open);
+}
+
+function toggleChTopic(key,el){
+  state.chTopicsDone[key]=!state.chTopicsDone[key];
+  const row=document.getElementById(key+'-row');
+  if(row)row.classList.toggle('tdone',state.chTopicsDone[key]);
+  el.textContent=state.chTopicsDone[key]?'✅':'○';
+  saveS();updateStats();
+  if(state.chTopicsDone[key])showToast('Topic done ✦');
+}
+
+/* ─── LOG ─── */
+function saveLog(){
+  const s=document.getElementById('ls').value,t=document.getElementById('lt').value.trim();
+  const h=parseFloat(document.getElementById('lh').value),n=document.getElementById('ln').value.trim();
+  const c=document.getElementById('lc').value;
+  if(!s){showToast('Pick a subject first 🌸');return;}
+  if(!h||isNaN(h)){showToast('Enter hours ✦');return;}
+  const e={id:Date.now(),date:new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}),dateRaw:new Date().toISOString().split('T')[0],s,t,h,n,c:parseInt(c)};
+  state.logs.unshift(e);saveS();renderLogs();updateStats();renderHeatmap();renderProgress();
+  document.getElementById('ls').value='';document.getElementById('lt').value='';
+  document.getElementById('lh').value='';document.getElementById('ln').value='';document.getElementById('lc').value='3';
+  showToast('Session saved beautifully 🌸');
+}
+function renderLogs(){
+  const c=document.getElementById('log-list');
+  if(!state.logs.length){c.innerHTML=`<div class="empty"><div class="empty-ico">🕯️</div><div class="empty-t">No sessions yet.<br>Begin your journey today.</div></div>`;return;}
+  const ce={1:'🌱',2:'📖',3:'✨'};
+  c.innerHTML=state.logs.map(e=>`<div class="le">
+    <div class="le-d"><span>${e.date} · ${ce[e.c]||'📖'}</span><div style="display:flex;gap:6px;align-items:center"><span class="le-h">${e.h}h</span><button class="del-btn" onclick="delLog(${e.id})">✕</button></div></div>
+    <div class="le-s">${e.s}</div>
+    ${e.t?`<div class="le-n" style="font-size:10.5px;color:var(--ink3);margin-bottom:3px">📌 ${e.t}</div>`:''}
+    ${e.n?`<div class="le-n">${e.n}</div>`:''}
+  </div>`).join('');
+}
+function delLog(id){state.logs=state.logs.filter(l=>l.id!==id);saveS();renderLogs();updateStats();renderHeatmap();renderProgress();showToast('Entry removed');}
+
+/* ─── STATS ─── */
+function updateStats(){
+  const th=state.logs.reduce((s,l)=>s+(l.h||0),0);
+  document.getElementById('total-h').textContent=Math.round(th*10)/10;
+  document.getElementById('total-d').textContent=new Set(state.logs.map(l=>l.dateRaw)).size;
+  const t1=Object.values(state.topicsDone).filter(Boolean).length;
+  const t2=Object.values(state.chTopicsDone).filter(Boolean).length;
+  document.getElementById('topics-n').textContent=t1+t2;
+  const dates=[...new Set(state.logs.map(l=>l.dateRaw))].sort().reverse();
+  let streak=0,today=new Date().toISOString().split('T')[0],yest=new Date(Date.now()-864e5).toISOString().split('T')[0];
+  let chk=dates[0]===today||dates[0]===yest?dates[0]:null;
+  if(chk)for(let d of dates){if(d===chk){streak++;const p=new Date(new Date(chk)-864e5);chk=p.toISOString().split('T')[0];}else if(d<chk)break;}
+  document.getElementById('sc').textContent=streak;
+}
+
+/* ─── PROGRESS ─── */
+function renderProgress(){
+  const subs=['Biology','Chemistry','Physics','Maths'];
+  const cols=['f-g','f-a','f-p','f-r'];
+  const targets={Biology:120,Chemistry:80,Physics:60,Maths:30};
+  const hrs={};
+  state.logs.forEach(l=>{const s=subs.find(x=>l.s.includes(x));if(s)hrs[s]=(hrs[s]||0)+(l.h||0);});
+  document.getElementById('prog-bars').innerHTML=subs.map((s,i)=>{
+    const h=hrs[s]||0,pct=Math.min(100,Math.round(h/targets[s]*100));
+    return`<div style="margin-top:${i?'10px':'0'}">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;color:var(--ink3);font-weight:600">${s}</span><span style="font-size:12px;color:var(--gold);font-weight:600">${h}h / ${targets[s]}h</span></div>
+      <div class="pt"><div class="pf ${cols[i]}" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+/* ─── HEATMAP ─── */
+function renderHeatmap(){
+  const c=document.getElementById('heatmap'),today=new Date(),lm={};
+  state.logs.forEach(l=>lm[l.dateRaw]=(lm[l.dateRaw]||0)+(l.h||0));
+  let html='';
+  for(let i=27;i>=0;i--){
+    const d=new Date(today);d.setDate(today.getDate()-i);
+    const k=d.toISOString().split('T')[0],h=lm[k]||0;
+    const lv=h===0?0:h<2?1:h<4?2:h<6?3:4;
+    html+=`<div class="hc h${lv}" title="${k}: ${h}h">${d.getDate()}</div>`;
+  }
+  c.innerHTML=html;
+}
+
+/* ─── MANTRA ─── */
+function newMantra(init){
+  let idx;do{idx=Math.floor(Math.random()*mantras.length);}while(idx===lastM);
+  lastM=idx;const m=mantras[idx];
+  const t=document.getElementById('mt'),a=document.getElementById('ma');
+  if(init){t.textContent=m.t;a.textContent=m.a;return;}
+  t.style.opacity=0;setTimeout(()=>{t.textContent=m.t;a.textContent=m.a;t.style.transition='opacity .4s';t.style.opacity=1;},200);
+}
+
+/* ─── COLLEGES ─── */
+function renderColleges(){
+  renderIndiaPanel('col-neet',COLLEGES_INDIA.neet);
+  renderIndiaPanel('col-cuet',COLLEGES_INDIA.cuet);
+  renderIndiaPanel('col-icar',COLLEGES_INDIA.icar);
+  renderIndiaPanel('col-nest',COLLEGES_INDIA.nest);
+  renderAbroadPanel();
+  renderContrastPanel();
+}
+function renderIndiaPanel(id,cols){
+  const c=document.getElementById(id);if(!c)return;
+  const worth=cols.filter(x=>x.val&&x.val.includes('⭐'));
+  let html='';
+  if(worth.length){html+=`<div class="worth-banner"><span style="font-size:16px">⭐</span><div class="worth-txt"><strong>Worth Mention & Economical:</strong> ${worth.map(w=>w.name).join(', ')}</div></div>`;}
+  html+=cols.map((col,i)=>`<div class="col-card">
+    <div class="col-rank">Rank ${i+1} · ${col.rank}</div>
+    <div class="col-name">${col.name}</div>
+    <div class="col-loc">📍 ${col.loc}</div>
+    <div class="col-meta">
+      <span class="cc cc-fee">💰 ${col.fee}</span>
+      <span class="cc cc-cut">🎯 ${col.cut}</span>
+      <span class="cc cc-type">${col.type}</span>
+      ${col.val.includes('⭐')?`<span class="cc cc-val">${col.val}</span>`:''}
+    </div>
+    <div class="col-pros-cons">
+      <div class="col-pros"><div class="pc-title">Pros</div>${col.pros.map(p=>`<div class="pc-item">${p}</div>`).join('')}</div>
+      <div class="col-cons"><div class="pc-title">Cons</div>${col.cons.map(p=>`<div class="pc-item">${p}</div>`).join('')}</div>
+    </div>
+    <div class="hostel-note">${col.hostel}</div>
+    ${col.link?`<a href="${col.link}" class="col-link" target="_blank">Official Site →</a>`:''}
+  </div>`).join('');
+  c.innerHTML=html;
+}
+function renderAbroadPanel(){
+  const c=document.getElementById('col-abroad');if(!c)return;
+  c.innerHTML=`<div class="card card-sky" style="margin-bottom:14px"><div style="font-size:12.5px;color:var(--ink2);line-height:1.7"><strong style="color:var(--sky)">For abroad study generally:</strong> IELTS 6.5–7.5, SAT (US), 12th marks 80%+, SOP, LOR. Start IELTS prep from Year 1 of college. Many universities accept Indian 12th board directly.</div></div>`+
+  COLLEGES_ABROAD.map((col,i)=>`<div class="col-card">
+    <div class="col-rank">Rank ${i+1} · ${col.rank}</div>
+    <div class="col-name">${col.name}</div>
+    <div class="col-loc">📍 ${col.loc}</div>
+    <div class="col-meta">
+      <span class="cc cc-fee">💰 ${col.fee}</span>
+      <span class="cc cc-cut">🎯 ${col.cut}</span>
+      <span class="cc cc-type">${col.type}</span>
+      ${col.val.includes('⭐')?`<span class="cc cc-val">${col.val}</span>`:''}
+    </div>
+    <div style="font-size:11px;color:var(--ink3);background:var(--sky-pale);padding:7px 10px;border-radius:var(--r2);margin-bottom:9px"><strong style="color:var(--sky)">Exams needed:</strong> ${col.exams}</div>
+    <div class="col-pros-cons">
+      <div class="col-pros"><div class="pc-title">Pros</div>${col.pros.map(p=>`<div class="pc-item">${p}</div>`).join('')}</div>
+      <div class="col-cons"><div class="pc-title">Cons</div>${col.cons.map(p=>`<div class="pc-item">${p}</div>`).join('')}</div>
+    </div>
+    <div class="hostel-note" style="color:var(--sky);background:var(--sky-pale);border-color:rgba(106,138,170,.2)">${col.hostel}</div>
+    ${col.link?`<a href="${col.link}" class="col-link" target="_blank">Official Site →</a>`:''}
+  </div>`).join('');
+}
+function renderContrastPanel(){
+  const c=document.getElementById('col-contrast');if(!c)return;
+  c.innerHTML=`
+  <div class="card card-warm" style="margin-bottom:12px"><div style="font-size:12.5px;color:var(--ink2);line-height:1.7">Both paths are extraordinary. The best choice depends on financial situation, career goals, and personal readiness.</div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px">
+    <div class="contrast-col ct-india"><div class="ct-title">${CONTRAST.india.title}</div>${CONTRAST.india.points.map(p=>`<div class="ct-item">${p}</div>`).join('')}</div>
+    <div class="contrast-col ct-abroad"><div class="ct-title">${CONTRAST.abroad.title}</div>${CONTRAST.abroad.points.map(p=>`<div class="ct-item">${p}</div>`).join('')}</div>
+  </div>
+  <div class="card card-warm">
+    <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:7px;font-family:'Playfair Display',serif">✦ The Smart Play</div>
+    <div style="font-size:12px;color:var(--ink3);line-height:1.7">Ace the Indian exams first. Get into an IISER, NISER, or top university. Build an incredible academic record. Then apply for Fulbright/Chevening/DAAD for Masters/PhD abroad. India → Abroad at PG level is the highest ROI path there is.</div>
+  </div>`;
+}
+
+/* ─── FINANCE ─── */
+function renderFinance(){
+  const fl=document.getElementById('fin-loans');
+  if(fl)fl.innerHTML=`<div class="card card-sage" style="margin-bottom:12px"><div style="font-size:12.5px;color:var(--ink2);line-height:1.7">Repayment starts only after course completion + 1 year moratorium. <strong style="color:var(--sage)">Female students get 0.5% interest concession</strong> from most PSU banks. Always apply via Vidya Lakshmi portal — compare multiple banks at once.</div></div>`+
+  LOANS.map(l=>`<div class="loan-card">
+    <div class="loan-name">${l.name}</div>
+    <div class="loan-bank">${l.bank}</div>
+    <div class="col-meta">
+      <span class="cc cc-fee">💰 ${l.rate}</span>
+      <span class="cc cc-cut">Max: ${l.max}</span>
+      <span class="cc cc-type">${l.col}</span>
+    </div>
+    <div class="loan-detail">${l.pros}</div>
+    <a href="${l.link}" class="loan-link" target="_blank">Apply / Learn More →</a>
+  </div>`).join('');
+
+  const fs=document.getElementById('fin-sch');
+  if(fs)fs.innerHTML=`<div class="card card-plum" style="margin-bottom:12px"><div style="font-size:12.5px;color:var(--ink2);line-height:1.7">All scholarships here are <strong style="color:var(--plum)">specifically relevant to biology + life sciences students</strong>. Start preparing from Year 2–3 of UG.</div></div>`+
+  SCHOLARSHIPS.map(s=>`<div class="sch-card">
+    <div class="sch-name">${s.name}</div>
+    <div class="sch-org">${s.org}</div>
+    <div class="sch-cover"><strong style="color:var(--ink)">Coverage:</strong> ${s.cover}</div>
+    <div class="sch-cover" style="margin-top:5px"><strong style="color:var(--ink)">Eligibility:</strong> ${s.elig}</div>
+    <a href="${s.link}" class="col-link" style="color:var(--plum)" target="_blank">Apply / Official Site →</a>
+  </div>`).join('');
+
+  const fa=document.getElementById('fin-ag');
+  if(fa)fa.innerHTML=`<div class="card card-sky" style="margin-bottom:12px"><div style="font-size:12.5px;color:var(--ink2);line-height:1.7">These agencies provide <strong style="color:var(--sky)">free or subsidized guidance</strong> for study abroad applications, scholarships, and visa processes.</div></div>`+
+  AGENCIES.map(ag=>`<div class="ag-card">
+    <div class="ag-name">${ag.name}</div>
+    <div class="ag-type">${ag.type}</div>
+    <div class="ag-desc">${ag.desc}</div>
+    <a href="${ag.link}" class="ag-link" target="_blank">Visit Official Site →</a>
+  </div>`).join('');
+
+  const fc=document.getElementById('fin-courses');
+  if(fc)fc.innerHTML=`<div class="card card-rose" style="margin-bottom:12px"><div style="font-size:12.5px;color:var(--ink2);line-height:1.7">All career paths that open after her exams. From MBBS to global research PhD — <strong style="color:var(--rose)">every one of these is extraordinary</strong>.</div></div>`+
+  COURSES.map(crs=>`<div class="col-card">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;gap:8px">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--ink)">${crs.name}</div>
+        <div style="font-size:10px;color:var(--ink3);margin-top:2px;font-weight:600">⏱ ${crs.dur}</div>
+      </div>
+      ${crs.hot?'<span class="bdg b-r">Popular</span>':''}
+    </div>
+    <div style="font-size:12px;color:var(--ink3);line-height:1.65;margin-bottom:9px">${crs.desc}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:4px">${crs.tags.map(t=>`<span class="cc cc-type">${t}</span>`).join('')}</div>
+  </div>`).join('');
+}
+
+/* ─── TOAST ─── */
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
+
+/* ─── FADE INS ─── */
+function setupFI(){setTimeout(()=>{document.querySelectorAll('.fi:not(.vis)').forEach((el,i)=>setTimeout(()=>el.classList.add('vis'),i*55));},40);}
+</script>
+</body>
+</html>
